@@ -135,7 +135,7 @@ PIESLĒGTIES
 
 <div id="ownerClientReport" style="margin-top:15px">Izvēlies klientu.</div></div></section>
 <section id="ownerFleet" class="screen"><div class="panel"><h2>Autoparks</h2><button class="green" onclick="raFleetEditor()">PIEVIENOT MAŠĪNU</button><div id="raFleetMessage" role="status"></div><div id="raFleetEditor"></div><div id="ownerFleetBox">Ielādē...</div></div></section>
-<section id="ownerTariffs" class="screen"><div class="panel"><h2>Līgumklientu tarifi</h2><div class="notice">Dienas un nakts cenas tiek norādītas atsevišķi. Ratiņiem izvēlies, vai cena ir par katru gabalu vai viena fiksēta cena par pasūtījumu neatkarīgi no daudzuma.</div><div class="form"><label class="field">Klients<select id="tariffClient" onchange="raEditClientTariff()"></select></label><label class="field">Spēkā no<input id="tariffFrom" type="date"></label><label class="field">Tehniskā palīdzība dienā, € (tukšs = nav pieejama)<input id="tariffTechDay" type="number" min="0.01" step="0.01"></label><label class="field">Tehniskā palīdzība naktī, €<input id="tariffTechNight" type="number" min="0.01" step="0.01"></label><label class="field">Vieglais — dienas bāze, €<input id="tariffDayBase" type="number" step="0.01" value="0"></label><label class="field">Vieglais — nakts bāze, €<input id="tariffNightBase" type="number" step="0.01" value="0"></label><label class="field">Vieglais — dienā, €/km<input id="tariffDayKm" type="number" step="0.01" value="0"></label><label class="field">Vieglais — naktī, €/km<input id="tariffNightKm" type="number" step="0.01" value="0"></label><label class="field">Buss — dienas bāze, €<input id="tariffVanDayBase" type="number" step="0.01" value="0"></label><label class="field">Buss — nakts bāze, €<input id="tariffVanNightBase" type="number" step="0.01" value="0"></label><label class="field">Buss — dienā, €/km<input id="tariffVanDayKm" type="number" step="0.01" value="0"></label><label class="field">Buss — naktī, €/km<input id="tariffVanNightKm" type="number" step="0.01" value="0"></label><label class="field">Ratiņi, €<input id="tariffTow" type="number" step="0.01" value="0"></label><label class="field">Ratiņu aprēķins<select id="tariffTowMode"><option value="per_item">Par katru gabalu</option><option value="fixed_order">Fiksēti par pasūtījumu</option></select></label><label class="field">Jūrmala, €<input id="tariffJurmala" type="number" step="0.01" value="0"></label><label class="field">Minimālā cena, €<input id="tariffMin" type="number" step="0.01" value="0"></label><label class="field">PVN, %<input id="tariffVat" type="number" step="0.01" value="21"></label><label class="field full">Piezīme<input id="tariffNote"></label></div><button class="green" style="margin-top:12px" onclick="saveTariff()">SAGLABĀT JAUNĀS CENAS</button><div id="tariffMsg" style="margin-top:10px"></div><div id="tariffList" style="margin-top:15px"></div></div></section>
+<section id="ownerTariffs" class="screen"><div class="panel"><h2>Līgumklientu tarifi</h2><div class="notice">Dienas un nakts cenas tiek norādītas atsevišķi. Ratiņiem izvēlies, vai cena ir par katru gabalu vai viena fiksēta cena par pasūtījumu neatkarīgi no daudzuma.</div><div class="form"><label class="field">Klients<select id="tariffClient" onchange="raEditClientTariff()"></select></label><label class="field">Spēkā no<input id="tariffFrom" type="date"></label><label class="field">Gaidīšana dienā, €/h<input id="tariffWaitDay" type="number" min="0" step="0.01" placeholder="Nav norādīts"></label><label class="field">Gaidīšana naktī, €/h<input id="tariffWaitNight" type="number" min="0" step="0.01" placeholder="Nav norādīts"></label><label class="field">Papilddarbi dienā, €/h<input id="tariffWorkDay" type="number" min="0" step="0.01" placeholder="Nav norādīts"></label><label class="field">Papilddarbi naktī, €/h<input id="tariffWorkNight" type="number" min="0" step="0.01" placeholder="Nav norādīts"></label><label class="field">Tehniskā palīdzība dienā, € (tukšs = nav pieejama)<input id="tariffTechDay" type="number" min="0.01" step="0.01"></label><label class="field">Tehniskā palīdzība naktī, €<input id="tariffTechNight" type="number" min="0.01" step="0.01"></label><label class="field">Vieglais — dienas bāze, €<input id="tariffDayBase" type="number" step="0.01" value="0"></label><label class="field">Vieglais — nakts bāze, €<input id="tariffNightBase" type="number" step="0.01" value="0"></label><label class="field">Vieglais — dienā, €/km<input id="tariffDayKm" type="number" step="0.01" value="0"></label><label class="field">Vieglais — naktī, €/km<input id="tariffNightKm" type="number" step="0.01" value="0"></label><label class="field">Buss — dienas bāze, €<input id="tariffVanDayBase" type="number" step="0.01" value="0"></label><label class="field">Buss — nakts bāze, €<input id="tariffVanNightBase" type="number" step="0.01" value="0"></label><label class="field">Buss — dienā, €/km<input id="tariffVanDayKm" type="number" step="0.01" value="0"></label><label class="field">Buss — naktī, €/km<input id="tariffVanNightKm" type="number" step="0.01" value="0"></label><label class="field">Ratiņi, €<input id="tariffTow" type="number" step="0.01" value="0"></label><label class="field">Ratiņu aprēķins<select id="tariffTowMode"><option value="per_item">Par katru gabalu</option><option value="fixed_order">Fiksēti par pasūtījumu</option></select></label><label class="field">Jūrmala, €<input id="tariffJurmala" type="number" step="0.01" value="0"></label><label class="field">Minimālā cena, €<input id="tariffMin" type="number" step="0.01" value="0"></label><label class="field">PVN, %<input id="tariffVat" type="number" step="0.01" value="21"></label><label class="field full">Piezīme<input id="tariffNote"></label></div><button class="green" style="margin-top:12px" onclick="saveTariff()">SAGLABĀT JAUNĀS CENAS</button><div id="tariffMsg" style="margin-top:10px"></div><div id="tariffList" style="margin-top:15px"></div></div></section>
 <section id="ownerInvoices" class="screen"><div class="panel"><h2>Rēķini un klientu parādi</h2><div id="ownerInvoicesBox">Ielādē...</div></div></section>
 <section id="ownerDispatchers" class="screen">
 <div class="panel">
@@ -529,6 +529,7 @@ async function raRefreshMobileOrders(){
   }catch(e){
     console.warn('Automātiska pasūtījumu atjaunošana:',e);
   }finally{
+    if(sessionMode==='vehicle')await raRefreshAccounting();
     raOrdersRefreshBusy=false;
   }
 }
@@ -1031,13 +1032,13 @@ async function loadOwnerClientReport(){
     }
   }catch(e){box.textContent=e.message||String(e);return;}
   const vehicles=vr.data||[], drivers=dr.data||[], profiles=pr.data||[]; const km=rows.reduce((a,x)=>a+Number(x.kilometers||0),0), sum=rows.some(x=>x.raAmount===null)?null:rows.reduce((a,x)=>a+x.raAmount,0);
-  box.innerHTML=`<div class="finance-grid"><div class="finance-card">Pasūtījumi<br><b>${rows.length}</b></div><div class="finance-card">Kilometri<br><b>${km.toFixed(0)}</b></div><div class="finance-card">Aprēķinātā summa<br><b>${sum===null?'Nav aprēķināts':raV8Money(sum)}</b></div></div><div style="overflow:auto;margin-top:15px"><table><thead><tr><th>Nr.</th><th>Datums</th><th>Auto</th><th>No</th><th>Uz</th><th>Km</th><th>Ratiņi</th><th>Jūrmala</th><th>Nakts</th><th>Evakuators</th><th>Vadītājs</th><th>Dispečers</th><th>Summa</th></tr></thead><tbody>${rows.map(o=>{const vv=vehicles.find(x=>Number(x.id)===Number(o.vehicle_id)),d=drivers.find(x=>Number(x.id)===Number(o.driver_id)),p=profiles.find(x=>x.id===o.created_by);return `<tr><td>${o.id}</td><td>${new Date(o.created_at).toLocaleDateString('lv-LV')}</td><td>${raEscape(o.car||'')} ${raEscape(o.plate||'')}</td><td>${raEscape(o.pickup||'—')}</td><td>${raEscape(o.destination||'—')}</td><td>${Number(o.kilometers||0)}</td><td>${Number(o.tow_ins||0)}</td><td>${o.jurmala_entry?'Jā':'—'}</td><td>${o.night_service?'Jā':'—'}</td><td>${raEscape(vv?vv.name+' '+vv.plate:'—')}</td><td>${raEscape(d?.name||'—')}</td><td>${raEscape(o.dispatcher_person_name||p?.display_name||'—')}</td><td>${o.raIssue?'<span class="notice error">'+raV8Escape(o.raIssue)+'</span>':raV8Money(o.raAmount)}${o.status==='completed'?`<br><button onclick="raOwnerCorrectOrder(${Number(o.id)})">LABOT PASŪTĪJUMU / KM</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="13">Nav pasūtījumu.</td></tr>'}</tbody></table></div>`;
+  box.innerHTML=`<div class="finance-grid"><div class="finance-card">Pasūtījumi<br><b>${rows.length}</b></div><div class="finance-card">Kilometri<br><b>${km.toFixed(0)}</b></div><div class="finance-card">Aprēķinātā summa<br><b>${sum===null?'Nav aprēķināts':raV8Money(sum)}</b></div></div><div style="overflow:auto;margin-top:15px"><table><thead><tr><th>Nr.</th><th>Datums</th><th>Auto</th><th>No</th><th>Uz</th><th>Km</th><th>Ratiņi</th><th>Jūrmala</th><th>Nakts</th><th>Evakuators</th><th>Vadītājs</th><th>Dispečers</th><th>Summa</th></tr></thead><tbody>${rows.map(o=>{const vv=vehicles.find(x=>Number(x.id)===Number(o.vehicle_id)),d=drivers.find(x=>Number(x.id)===Number(o.driver_id)),p=profiles.find(x=>x.id===o.created_by);return `<tr><td>${o.id}</td><td>${new Date(o.created_at).toLocaleDateString('lv-LV')}</td><td>${raEscape(o.car||'')} ${raEscape(o.plate||'')}${raComment(o)}</td><td>${raEscape(o.pickup||'—')}</td><td>${raEscape(o.destination||'—')}</td><td>${Number(o.kilometers||0)}</td><td>${Number(o.tow_ins||0)}</td><td>${o.jurmala_entry?'Jā':'—'}</td><td>${o.night_service?'Jā':'—'}</td><td>${raEscape(vv?vv.name+' '+vv.plate:'—')}</td><td>${raEscape(d?.name||'—')}</td><td>${raEscape(o.dispatcher_person_name||p?.display_name||'—')}</td><td>${o.raIssue?'<span class="notice error">'+raV8Escape(o.raIssue)+'</span>':raV8Money(o.raAmount)}${o.status==='completed'?`<br><button onclick="raOwnerCorrectOrder(${Number(o.id)})">LABOT PASŪTĪJUMU / KM</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="13">Nav pasūtījumu.</td></tr>'}</tbody></table></div>`;
 }
 async function loadOwnerFleet(){
   const box=document.getElementById('ownerFleetBox');if(!box)return;ownerDateDefaults();const {f,t}=ownerRange('owner');const [vr,or]=await Promise.all([db.from('vehicles').select('id,name,plate,phone,user_id,active,current_driver_id,work_status').order('id'),db.from('orders').select('vehicle_id,kilometers,price,status,completed_at').eq('status','completed').gte('completed_at',f).lte('completed_at',t)]);if(vr.error||or.error){box.innerHTML='<div class="notice error">'+(vr.error?.message||or.error?.message)+'</div>';return;}raFleetRows=vr.data||[];box.innerHTML=raFleetControls()+'<div style="overflow:auto"><table><thead><tr><th>Evakuators</th><th>Pasūtījumi</th><th>Kilometri</th><th>Apgrozījums</th></tr></thead><tbody>'+(vr.data||[]).map(vv=>{const a=(or.data||[]).filter(o=>Number(o.vehicle_id)===Number(vv.id));return `<tr><td><b>${raEscape(vv.name)} — ${raEscape(vv.plate)}</b></td><td>${a.length}</td><td>${a.reduce((s,o)=>s+Number(o.kilometers||0),0).toFixed(0)} km</td><td>€${a.reduce((s,o)=>s+Number(o.price||0),0).toFixed(2)}</td></tr>`}).join('')+'</tbody></table></div>';
 }
 async function saveTariff(){
-  const row={technical_day_price:v('tariffTechDay').trim()?Number(v('tariffTechDay')):null,technical_night_price:v('tariffTechNight').trim()?Number(v('tariffTechNight')):null,client_id:Number(v('tariffClient')),valid_from:v('tariffFrom'),day_base:Number(v('tariffDayBase')||0),night_base:Number(v('tariffNightBase')||0),day_km_rate:Number(v('tariffDayKm')||0),night_km_rate:Number(v('tariffNightKm')||0),van_day_base:Number(v('tariffVanDayBase')||0),van_night_base:Number(v('tariffVanNightBase')||0),van_day_km_rate:Number(v('tariffVanDayKm')||0),van_night_km_rate:Number(v('tariffVanNightKm')||0),tow_in_rate:Number(v('tariffTow')||0),tow_in_mode:v('tariffTowMode')||'per_item',jurmala_fee:Number(v('tariffJurmala')||0),minimum_price:Number(v('tariffMin')||0),vat_rate:Number(v('tariffVat')),note:v('tariffNote')||null};
+  const row={waiting_day_rate:v('tariffWaitDay').trim()?Number(v('tariffWaitDay')):null,waiting_night_rate:v('tariffWaitNight').trim()?Number(v('tariffWaitNight')):null,work_day_rate:v('tariffWorkDay').trim()?Number(v('tariffWorkDay')):null,work_night_rate:v('tariffWorkNight').trim()?Number(v('tariffWorkNight')):null,technical_day_price:v('tariffTechDay').trim()?Number(v('tariffTechDay')):null,technical_night_price:v('tariffTechNight').trim()?Number(v('tariffTechNight')):null,client_id:Number(v('tariffClient')),valid_from:v('tariffFrom'),day_base:Number(v('tariffDayBase')||0),night_base:Number(v('tariffNightBase')||0),day_km_rate:Number(v('tariffDayKm')||0),night_km_rate:Number(v('tariffNightKm')||0),van_day_base:Number(v('tariffVanDayBase')||0),van_night_base:Number(v('tariffVanNightBase')||0),van_day_km_rate:Number(v('tariffVanDayKm')||0),van_night_km_rate:Number(v('tariffVanNightKm')||0),tow_in_rate:Number(v('tariffTow')||0),tow_in_mode:v('tariffTowMode')||'per_item',jurmala_fee:Number(v('tariffJurmala')||0),minimum_price:Number(v('tariffMin')||0),vat_rate:Number(v('tariffVat')),note:v('tariffNote')||null};
   if(!row.client_id||!row.valid_from){document.getElementById('tariffMsg').innerHTML='<div class="notice error">Izvēlies klientu un datumu.</div>';return;}
   const r=await db.rpc('ra_save_tariff_revision',{p_values:row});document.getElementById('tariffMsg').innerHTML=r.error?'<div class="notice error">'+raEscape(r.error.message)+'</div>':'<div class="notice">Tarifs saglabāts.</div>';if(!r.error)await loadTariffs();
 }
@@ -1200,7 +1201,7 @@ async function loadDriverPay(){
  try{const s=await raTestRPC('ra_test_driver_report',{p_driver_id:Number(v('payDriver')),p_from:lvDateToIso(v('payFrom')),p_to:lvDateToIso(v('payTo'))});
  out.innerHTML=`<div class="notice">Jaunais testa periods. Nopelnīts izvēlētajās dienās un visu dienu atvērtā alga ir atsevišķi rādītāji.</div>
  <div class="finance-grid"><div class="finance-card">Pasūtījumi<br><b>${s.count}</b></div><div class="finance-card">Km<br><b>${s.km}</b></div><div class="finance-card">Nopelnīts periodā<br><b>€${raAmount(s.earned)}</b></div><div class="finance-card">Visa nenoslēgtā alga<br><b>€${raAmount(s.open.salary)}</b></div></div>
- <h3>Slēgtie norēķini izvēlētajās dienās</h3>${s.settlements.map(x=>'<div class="row">'+raEscape(x.closed_at)+' — alga €'+raAmount(x.driver_salary)+'; dispečeram €'+raAmount(x.company_cash)+'</div>').join('')||'Nav'}`;
+ <p class="notice">APRĒĶINĀT rāda pārskatu; tas neatzīmē algu kā izmaksātu. Lai aizvērtu norēķinu, pārbaudi maiņas lapu un apstiprini naudas nodošanu.</p><button class="green" onclick="raGoSettlement(Number(v('payDriver')))">ATVĒRT NORĒĶINU</button><h3>Slēgtie norēķini izvēlētajās dienās</h3>${s.settlements.map(x=>'<div class="row">'+raEscape(x.closed_at)+' — alga €'+raAmount(x.driver_salary)+'; dispečeram €'+raAmount(x.company_cash)+'</div>').join('')||'Nav'}`;
  }catch(e){out.textContent=e.message;}
 }
 
@@ -1283,7 +1284,7 @@ async function closeSettlement(vid){
  try{
  const r=await raTestWrite('ra_test_close',{p_driver_id:p.driver,p_vehicle_id:vid,p_token:p.token});
  raTestPreview=null;out.innerHTML='<div class="notice">✅ Norēķins saglabāts. Alga: €'+raAmount(r.salary)+'. Dispečera izmaiņa: €'+raAmount(r.toDispatcher)+'.</div>';
- await loadDispatcherCashControl();
+ await loadDispatcherCashControl();await loadSettlementPreview();raBroadcastLedgerChange();
  }catch(e){out.textContent=e.message;}
 }
 
@@ -1654,8 +1655,8 @@ async function loadVehicleSalary(shared=null){
     return;
   }
 
-  let rows;
-  try{const s=shared||await getShiftData(vehicleId);if(String(s.driver_id)!==String(currentVehicleDriverId))return;rows=s.orders;}
+  let rows;let ledger;
+  try{const s=shared||await getShiftData(vehicleId);ledger=s;if(String(s.driver_id)!==String(currentVehicleDriverId))return;rows=s.orders;}
   catch(e){raMobileError(host,e.message);return;}
   const todayKey=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Riga'});
 
@@ -1698,18 +1699,18 @@ async function loadVehicleSalary(shared=null){
         <div class="finance-card">Ratiņi<br><b>${todayRt}</b></div>
       </div>
 
-      <h3>Pašreizējais norēķinu periods</h3>
+      ${raLedgerStatus(ledger)}<h3>Pašreizējais norēķinu periods</h3>
       <div class="finance-grid">
         <div class="finance-card">Dienas km<br><b>${dayKm.toFixed(1)} km</b></div>
         <div class="finance-card">Nakts / brīvdienu km<br><b>${nightKm.toFixed(1)} km</b></div>
         <div class="finance-card">Kopā km<br><b>${totalKm.toFixed(1)} km</b></div>
         <div class="finance-card">Dienas samaksa<br><b>€${dayPay.toFixed(2)}</b></div>
         <div class="finance-card">Nakts / brīvdienu samaksa<br><b>€${nightPay.toFixed(2)}</b></div>
-        <div class="finance-card">Kopā samaksa<br><b>€${totalPay.toFixed(2)}</b></div>
+        <div class="finance-card">Kopā samaksa<br><b>€${Number(ledger.salary).toFixed(2)}</b></div>
         <div class="finance-card">Ratiņi<br><b>${totalRt}</b></div>
       </div>
 
-      <p class="muted" style="margin-bottom:0">Aprēķins ir par šo vadītāju un pašreizējo norēķinu periodu, sākot no pēdējās kases nodošanas.</p>
+      ${raSettlementHistory(ledger)}<p class="muted" style="margin-bottom:0">Aprēķins ir par šo vadītāju un pašreizējo norēķinu periodu, sākot no pēdējās kases nodošanas.</p>
     </div>
   </details>`);
 }
@@ -1761,7 +1762,7 @@ if(vr.error || !vr.data || String(vr.data.current_driver_id)!==String(currentVeh
   raClearDriverMenus();
 }
 if(vr.error){currentVehicleDriverId=null;throw vr.error;}if(vr.data){currentVehicleDriverId=vr.data.current_driver_id===null?null:Number(vr.data.current_driver_id);currentVehicleWorkStatus=vr.data.work_status||'no_driver';}if(currentVehicleDriverId){const dr=await db.from('drivers').select('name').eq('id',currentVehicleDriverId).maybeSingle();currentVehicleDriverName=dr.data?.name||'';}else currentVehicleDriverName='';
-const r=await db.from('orders').select('id,phone,car,plate,problem,wheels,neutral,steering,pickup,destination,price,status,driver_id,vehicle_id,cash_received,our_share,partner_debt,customer_payment_comment,transport_type,tow_ins,extra_work,extra_work_amount,clients(payment_type),drivers(id,name)').order('id',{ascending:false});if(raSeq!==raTestViewSeq)return;if(r.error){raMobileError(document.getElementById('driverOrders'),'Neizdevās ielādēt pasūtījumus: '+r.error.message);return;}
+const r=await db.from('orders').select('id,service_kind,technical_origin,waiting_hours,additional_work_hours,phone,car,plate,problem,wheels,neutral,steering,pickup,destination,price,status,driver_id,vehicle_id,cash_received,our_share,partner_debt,customer_payment_comment,transport_type,tow_ins,extra_work,extra_work_amount,clients(payment_type),drivers(id,name)').order('id',{ascending:false});if(raSeq!==raTestViewSeq)return;if(r.error){raMobileError(document.getElementById('driverOrders'),'Neizdevās ielādēt pasūtījumus: '+r.error.message);return;}
 const available=(r.data||[]).filter(o=>{
   if(o.status==='completed'||o.status==='cancelled') return false;
   if(o.status==='new' && o.vehicle_id===null) return true;
@@ -1772,7 +1773,7 @@ await loadVehicleDriverSelfSelect();
 await renderVehiclePushStatus();
 try{const shared=await getShiftData(vehicleId);if(raSeq!==raTestViewSeq)return;await loadVehicleCash(shared);await loadVehicleSalary(shared);}catch(e){for(const id of ['vehicleCashBox','vehicleSalaryBox']){const box=document.getElementById(id);if(box)raMobileError(box,e.message);}}
 await loadVehicleAdakDebt();
-if(raSeq!==raTestViewSeq)return;raSetMobileHTML(document.getElementById('driverOrders'),data.map(o=>`<div class="panel" data-ra-order="${o.id}"><div class="muted">Pasūtījums Nr. ${o.id} · <span class="status status-${raEscape(o.status)}">${raEscape(statusLv(o.status))}</span></div><h2>${raEscape(o.car||'—')} <span class="muted">(${o.transport_type==='van'?'Buss':'Vieglais auto'})</span></h2><p><b>${raEscape(o.pickup||'—')}</b><br>→ ${raEscape(o.destination||'—')}</p>${raServiceLabel(o)+raCustomerPhone(o.phone)}<p>${raEscape(o.problem||'')}</p><p>Cena klientam: <b>€${Number(o.price||0).toFixed(2)}</b></p><p>Mūsu daļa: <b>€${Number(o.our_share||0).toFixed(2)}</b>${o.clients?.payment_type==='partner' ? ` · Adakam: <b>€${Number(o.partner_debt||0).toFixed(2)}</b>` : ''}</p><p>Vadītājs: <b>${raEscape(o.drivers?.name||'Nav piešķirts')}</b></p>${o.status==='new' ? (currentVehicleWorkStatus==='on_line' && currentVehicleDriverId ? `<button class="primary" style="width:100%" onclick="accept(${o.id})">PIEŅEMT PASŪTĪJUMU</button>` : `<div class="notice">Šī mašīna pašlaik nevar pieņemt pasūtījumu: vispirms izvēlies vadītāju šī telefona augšdaļā un pārliecinies, ka mašīna ir uz līnijas.</div>`) : ''}${o.status==='in_progress'&&Number(o.vehicle_id)===Number(vehicleId)?`<button onclick="raEditDestination(${o.id})">MAINĪT GALAMĒRĶI</button><label class="field">Kopējais nobraukums (diena + nakts), km<input id="km_${o.id}" type="number" value="0"></label><label class="field">No kopējā nobraukuma — nakts km (22:00–07:00)<input id="nightKm_${o.id}" type="number" min="0" step="0.01" required placeholder="Ievadi 0, ja nakts km nebija"><small>Piemērs: kopā 100 km, naktī 50 → dienā 50. Nakts km nepieskaita vēlreiz. Brīvdienās/svētkos visi km ir ar paaugstināto tarifu.</small></label><label class="field">Ratiņu skaits<input id="rt_${o.id}" type="number" min="0" max="4" step="1" value="${Number(o.tow_ins||0)}"></label><label class="field">Klienta samaksāts, €<input id="pay_${o.id}" type="number" min="0" step="0.01" value="${Number(o.clients?.payment_type==='partner'?(o.cash_received??0):(o.cash_received||o.price||0)).toFixed(2)}"></label><label class="field">Papilddarbs<input id="extraWork_${o.id}" placeholder="Piem., izvilkšana" value="${raEscape(o.extra_work||'')}"></label><label class="field">Piemaksa vadītājam par papilddarbu, €<input id="extraPay_${o.id}" type="number" min="0" step="0.01" value="${Number(o.extra_work_amount||0).toFixed(2)}"></label><label class="field">Piezīme par samaksu<textarea id="payComment_${o.id}">${raEscape(o.customer_payment_comment||'')}</textarea></label><button class="green" style="width:100%;margin-top:12px" onclick="finish(${o.id})">PABEIGT PASŪTĪJUMU</button>`:''}</div>`).join('')||'<div class="panel">Aktīvu pasūtījumu nav.</div>');
+if(raSeq!==raTestViewSeq)return;raSetMobileHTML(document.getElementById('driverOrders'),data.map(o=>`<div class="panel" data-ra-order="${o.id}"><div class="muted">Pasūtījums Nr. ${o.id} · <span class="status status-${raEscape(o.status)}">${raEscape(statusLv(o.status))}</span></div><h2>${raEscape(o.car||'—')} <span class="muted">(${o.transport_type==='van'?'Buss':'Vieglais auto'})</span></h2><p><b>${raEscape(o.pickup||'—')}</b><br>→ ${raEscape(o.destination||'—')}</p>${raServiceLabel(o)+raCustomerPhone(o.phone)}<p>${raEscape(o.problem||'')}</p><p>Cena klientam: <b>€${Number(o.price||0).toFixed(2)}</b></p><p>Mūsu daļa: <b>€${Number(o.our_share||0).toFixed(2)}</b>${o.clients?.payment_type==='partner' ? ` · Adakam: <b>€${Number(o.partner_debt||0).toFixed(2)}</b>` : ''}</p><p>Vadītājs: <b>${raEscape(o.drivers?.name||'Nav piešķirts')}</b></p>${o.status==='new' ? (currentVehicleWorkStatus==='on_line' && currentVehicleDriverId ? `<button class="primary" style="width:100%" onclick="accept(${o.id})">PIEŅEMT PASŪTĪJUMU</button>` : `<div class="notice">Šī mašīna pašlaik nevar pieņemt pasūtījumu: vispirms izvēlies vadītāju šī telefona augšdaļā un pārliecinies, ka mašīna ir uz līnijas.</div>`) : ''}${o.status==='in_progress'&&Number(o.vehicle_id)===Number(vehicleId)?`<button onclick="raEditDestination(${o.id})">MAINĪT GALAMĒRĶI</button><label class="field">Kopējais nobraukums (diena + nakts), km<input id="km_${o.id}" type="number" value="0"></label><label class="field">No kopējā nobraukuma — nakts km (22:00–07:00)<input id="nightKm_${o.id}" type="number" min="0" step="0.01" required placeholder="Ievadi 0, ja nakts km nebija"><small>Piemērs: kopā 100 km, naktī 50 → dienā 50. Nakts km nepieskaita vēlreiz. Brīvdienās/svētkos visi km ir ar paaugstināto tarifu.</small></label><label class="field">Ratiņu skaits<input id="rt_${o.id}" type="number" min="0" max="4" step="1" value="${Number(o.tow_ins||0)}"></label><label class="field">Klienta samaksāts, €<input id="pay_${o.id}" type="number" min="0" step="0.01" value="${Number(o.clients?.payment_type==='partner'?(o.cash_received??0):(o.cash_received||o.price||0)).toFixed(2)}"></label>${raHourlyInputs(o.id,o)}<label class="field">Papilddarbu apraksts<input id="extraWork_${o.id}" placeholder="Piem., izvilkšana" value="${raEscape(o.extra_work||'')}"></label><label class="field">Piemaksa vadītājam par papilddarbu, €<input id="extraPay_${o.id}" type="number" min="0" step="0.01" value="${Number(o.extra_work_amount||0).toFixed(2)}"></label><label class="field">Piezīme par samaksu<textarea id="payComment_${o.id}">${raEscape(o.customer_payment_comment||'')}</textarea></label><button class="green" style="width:100%;margin-top:12px" onclick="finish(${o.id})">PABEIGT PASŪTĪJUMU</button>`:''}</div>`).join('')||'<div class="panel">Aktīvu pasūtījumu nav.</div>');
 }
 
 /* Naudas lauki: Adak redz faktiskās samaksas un mūsu daļas laukus; pārējiem klientiem tikai cenu. */
@@ -2036,7 +2037,7 @@ if(document.getElementById('vehicleWorkMsg'))document.getElementById('vehicleWor
 
 /* СПИСОК ЗАКАЗОВ */
 async function loadOrders(){
-  const r=await db.from('orders').select(`id,client_id,client_type,car,plate,problem,pickup,destination,price,status,driver_id,vehicle_id,cash_received,customer_payment_comment,our_share,partner_debt,transport_type,tow_ins,extra_work,extra_work_amount,extra_charges,cancelled_at,cancelled_by,cancellation_reason,clients(payment_type),drivers(id,name),vehicles(id,name,plate)`).order('id',{ascending:false});
+  const r=await db.from('orders').select(`id,service_kind,technical_origin,waiting_hours,additional_work_hours,client_id,client_type,car,plate,problem,pickup,destination,price,status,driver_id,vehicle_id,cash_received,customer_payment_comment,our_share,partner_debt,transport_type,tow_ins,extra_work,extra_work_amount,extra_charges,cancelled_at,cancelled_by,cancellation_reason,clients(payment_type),drivers(id,name),vehicles(id,name,plate)`).order('id',{ascending:false});
   if(r.error){document.getElementById('rows').innerHTML='<tr><td colspan="13">'+raEscape(r.error.message)+'</td></tr>';return;}
   const all=r.data||[];
   const active=all.filter(o=>o.status!=='completed'&&o.status!=='cancelled');
@@ -2044,12 +2045,12 @@ async function loadOrders(){
   const compensation=await db.from('ra_cancel_compensations').select('order_id,amount');
   const cancelPay=new Map((compensation.data||[]).map(x=>[Number(x.order_id),Number(x.amount)]));
   const completed=all.filter(o=>o.status==='completed');
-  const row=o=>`<tr><td>${o.id}</td><td>${raEscape(o.client_type||'—')}${raServiceLabel(o)}</td><td>${raEscape(o.car||'—')}</td><td>${raEscape(o.pickup||'—')}</td><td>${raEscape(o.destination||'—')}</td><td>${raEscape(o.vehicles?o.vehicles.name+' — '+o.vehicles.plate:'—')}</td><td>${raEscape(o.drivers?o.drivers.name:'—')}</td><td>€${Number(o.price||0).toFixed(2)}${raExtrasSummary(o)}</td><td>€${Number(o.our_share||0).toFixed(2)}</td><td><b>€${Number(o.partner_debt||0).toFixed(2)}</b></td><td>${o.status==='completed'?'<span class="muted">Pabeigts — mainīt nevar</span>':`<select id="assignDriver_${o.id}" style="min-width:150px;padding:7px;border:1px solid #ccd5db;border-radius:7px"><option value="">Vadītājs nav piešķirts</option>${dispatcherDrivers.map(d=>`<option value="${d.id}" ${o.drivers&&Number(o.drivers.id)===Number(d.id)?'selected':''}>${raEscape(d.name)}</option>`).join('')}</select><select id="assignVehicle_${o.id}" style="min-width:180px;padding:7px;border:1px solid #ccd5db;border-radius:7px;margin-top:5px"><option value="">Evakuators nav piešķirts</option>${dispatcherVehicles.map(v=>`<option value="${v.id}" ${o.vehicles&&Number(o.vehicles.id)===Number(v.id)?'selected':''}>${raEscape(v.name)} — ${raEscape(v.plate)}</option>`).join('')}</select><button class="green" style="margin-top:5px" onclick="assignOrder(${o.id})">${o.driver_id||o.vehicle_id?'SAGLABĀT IZMAIŅAS':'PIEVIENOT'}</button><button class="primary" style="margin-top:5px;margin-left:5px" onclick="editOrder(${o.id})">LABOT PASŪTĪJUMU</button><button style="margin-top:5px;margin-left:5px" onclick="cancelOrder(${o.id},this)">ATCELT PASŪTĪJUMU</button>`}</td><td><span class="status status-${raEscape(o.status)}">${raEscape(statusLv(o.status))}</span></td></tr>`;
+  const row=o=>`<tr><td>${o.id}</td><td>${raEscape(o.client_type||'—')}${raServiceLabel(o)}</td><td>${raEscape(o.car||'—')}${raComment(o)}</td><td>${raEscape(o.pickup||'—')}</td><td>${raEscape(o.destination||'—')}</td><td>${raEscape(o.vehicles?o.vehicles.name+' — '+o.vehicles.plate:'—')}</td><td>${raEscape(o.drivers?o.drivers.name:'—')}</td><td>€${Number(o.price||0).toFixed(2)}${raExtrasSummary(o)}</td><td>€${Number(o.our_share||0).toFixed(2)}</td><td><b>€${Number(o.partner_debt||0).toFixed(2)}</b></td><td>${o.status==='completed'?'<span class="muted">Pabeigts — mainīt nevar</span>':`<select id="assignDriver_${o.id}" style="min-width:150px;padding:7px;border:1px solid #ccd5db;border-radius:7px"><option value="">Vadītājs nav piešķirts</option>${dispatcherDrivers.map(d=>`<option value="${d.id}" ${o.drivers&&Number(o.drivers.id)===Number(d.id)?'selected':''}>${raEscape(d.name)}</option>`).join('')}</select><select id="assignVehicle_${o.id}" style="min-width:180px;padding:7px;border:1px solid #ccd5db;border-radius:7px;margin-top:5px"><option value="">Evakuators nav piešķirts</option>${dispatcherVehicles.map(v=>`<option value="${v.id}" ${o.vehicles&&Number(o.vehicles.id)===Number(v.id)?'selected':''}>${raEscape(v.name)} — ${raEscape(v.plate)}</option>`).join('')}</select><button class="green" style="margin-top:5px" onclick="assignOrder(${o.id})">${o.driver_id||o.vehicle_id?'SAGLABĀT IZMAIŅAS':'PIEVIENOT'}</button><button class="primary" style="margin-top:5px;margin-left:5px" onclick="editOrder(${o.id})">LABOT PASŪTĪJUMU</button><button style="margin-top:5px;margin-left:5px" onclick="cancelOrder(${o.id},this)">ATCELT PASŪTĪJUMU</button>`}</td><td><span class="status status-${raEscape(o.status)}">${raEscape(statusLv(o.status))}</span></td></tr>`;
   document.getElementById('rows').innerHTML=active.map(row).join('')||'<tr><td colspan="13">Aktīvu pasūtījumu nav.</td></tr>';
   const old=document.getElementById('completedOrdersBox');
   if(old)old.remove();
   const host=document.querySelector('#orders .panel');
-  const box=document.createElement('div');box.id='completedOrdersBox';box.style.marginTop='15px';box.innerHTML=`<details><summary style="cursor:pointer;font-weight:700">Pabeigtie pasūtījumi (${completed.length})</summary><div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Nr.</th><th>Klients</th><th>Automašīna</th><th>No</th><th>Uz</th><th>Evakuators</th><th>Vadītājs</th><th>Cena</th><th>Saņemts</th><th>Mūsu daļa</th><th>Parāds Adakam</th><th>Starpība</th><th>Piezīme par samaksu</th></tr></thead><tbody>${completed.map(o=>`<tr><td>${o.id}</td><td>${raEscape(o.client_type||'—')}</td><td>${raEscape(o.car||'—')}</td><td>${raEscape(o.pickup||'—')}</td><td>${raEscape(o.destination||'—')}</td><td>${raEscape(o.vehicles?o.vehicles.name+' — '+o.vehicles.plate:'—')}</td><td>${raEscape(o.drivers?o.drivers.name:'—')}</td><td>€${Number(o.price||0).toFixed(2)}${raExtrasSummary(o)}</td><td>€${Number(o.cash_received||0).toFixed(2)}</td><td>€${Number(o.our_share||0).toFixed(2)}</td><td><b>€${Number(o.partner_debt||0).toFixed(2)}</b></td><td>${(Number(o.cash_received||0)-Number(o.price||0)>=0?'+':'')}€${(Number(o.cash_received||0)-Number(o.price||0)).toFixed(2)}</td><td>${raEscape(o.customer_payment_comment||'—')}<br><button onclick="raCorrectCompleted(${o.id})">LABOT PABEIGTO PASŪTĪJUMU</button></td></tr>`).join('')||'<tr><td colspan="13">Nav pabeigtu pasūtījumu.</td></tr>'}</tbody></table></div></details>`;host.appendChild(box);
+  const box=document.createElement('div');box.id='completedOrdersBox';box.style.marginTop='15px';box.innerHTML=`<details><summary style="cursor:pointer;font-weight:700">Pabeigtie pasūtījumi (${completed.length})</summary><div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Nr.</th><th>Klients</th><th>Automašīna</th><th>No</th><th>Uz</th><th>Evakuators</th><th>Vadītājs</th><th>Cena</th><th>Saņemts</th><th>Mūsu daļa</th><th>Parāds Adakam</th><th>Starpība</th><th>Piezīme par samaksu</th></tr></thead><tbody>${completed.map(o=>`<tr><td>${o.id}<br><button onclick="raCorrectCompleted(${o.id})">LABOT</button></td><td>${raEscape(o.client_type||'—')}</td><td>${raEscape(o.car||'—')}${raComment(o)}</td><td>${raEscape(o.pickup||'—')}</td><td>${raEscape(o.destination||'—')}</td><td>${raEscape(o.vehicles?o.vehicles.name+' — '+o.vehicles.plate:'—')}</td><td>${raEscape(o.drivers?o.drivers.name:'—')}</td><td>€${Number(o.price||0).toFixed(2)}${raExtrasSummary(o)}</td><td>€${Number(o.cash_received||0).toFixed(2)}</td><td>€${Number(o.our_share||0).toFixed(2)}</td><td><b>€${Number(o.partner_debt||0).toFixed(2)}</b></td><td>${(Number(o.cash_received||0)-Number(o.price||0)>=0?'+':'')}€${(Number(o.cash_received||0)-Number(o.price||0)).toFixed(2)}</td><td>${raComment(o)}<br><button onclick="raCorrectCompleted(${o.id})">LABOT PABEIGTO PASŪTĪJUMU</button></td></tr>`).join('')||'<tr><td colspan="13">Nav pabeigtu pasūtījumu.</td></tr>'}</tbody></table></div></details>`;host.appendChild(box);
   const cancelledBox=document.createElement('div');
   cancelledBox.innerHTML=`<details><summary>Atceltie pasūtījumi (${cancelled.length})</summary>${cancelled.map(o=>`<div class="row"><b>Nr. ${o.id} — Atcelts</b><br>${raEscape(o.car||'')} · ${raEscape(o.pickup||'')} → ${raEscape(o.destination||'')}<br>${raEscape(o.cancelled_at?new Date(o.cancelled_at).toLocaleString('lv-LV'):'')}<br>Iemesls: ${raEscape(o.cancellation_reason||'—')}<br>Vadītāja atcelšanas samaksa: ${compensation.error?'Nav pieejama':cancelPay.has(Number(o.id))?'€'+cancelPay.get(Number(o.id)).toFixed(2):'Nav reģistrēta'}</div>`).join('')||'Nav atceltu pasūtījumu.'}</details>`;
   box.appendChild(cancelledBox);
@@ -2058,7 +2059,7 @@ async function loadOrders(){
 
 
 const raCorrectionPending=new Map();
-async function raCorrectCompleted(id,origin='dispatcher'){
+async function raOldCorrectCompleted(id,origin='dispatcher'){
  if(raCorrectionPending.get(id)?.busy)return;
  let state=raCorrectionPending.get(id);
  try{
@@ -2119,7 +2120,7 @@ async function cancelOrder(id,button){
 }
 
 /* DISPEČERA PASŪTĪJUMA LABOŠANA */
-async function editOrder(id){
+async function raOldEditOrder(id){
   const r=await db.from('orders').select('id,status,car,plate,problem,pickup,destination,price,transport_type,kilometers,tow_ins,extra_work_amount').eq('id',id).maybeSingle();
   if(r.error||!r.data){alert(r.error?.message||'Pasūtījums nav atrasts.');return;}
   if(['completed','cancelled'].includes(r.data.status)){alert('Pabeigtu vai atceltu pasūtījumu labot nevar.');return;}
@@ -2636,7 +2637,7 @@ async function finish(id){
  const c=await db.from('clients').select('payment_type').eq('id',q.data.client_id).single();if(c.error)throw c.error;
  let contract=null;
  if(!['cash','partner'].includes(c.data.payment_type)){
- try{contract=raContractPrice({...q.data,kilometers:km,tow_ins:tow},await raClientTariffs(q.data.client_id)).net;}catch(e){console.warn('Contract tariff:',e);}
+ try{contract=raContractPrice({...q.data,kilometers:km,tow_ins:tow,...raReadHourly(id)},await raClientTariffs(q.data.client_id)).net;}catch(e){throw Error('Līgumcenu nevar aprēķināt: '+e.message);}
  }
  const nightRaw=document.getElementById('nightKm_'+id)?.value?.trim()||'';
  if(nightRaw==='')throw Error('Norādi, cik no kopējiem kilometriem bija naktī. Ievadi 0, ja nebija.');
@@ -2644,7 +2645,7 @@ async function finish(id){
  if(nightKm!==null&&(!Number.isFinite(nightKm)||nightKm<0||nightKm>km))throw Error('Nakts km nedrīkst pārsniegt kopējos km');
  const preview=await raTestRPC('ra_split_preview',{p_order_id:id,p_km:km,p_night_km:nightKm,p_tow:tow,p_extra:extra});
  if(!confirm(raSplitExplanation(preview)))return;
- const r=await raTestRPC('ra_finish_split',{p_order_id:id,p_vehicle_id:vid,p_driver_id:did,p_km:km,p_tow:tow,p_received:received,p_extra_work:document.getElementById('extraWork_'+id)?.value||'',p_extra_pay:extra,p_comment:document.getElementById('payComment_'+id)?.value||'',p_contract_price:contract,p_night_km:nightKm});
+ const r=await raTestRPC('ra_finish_with_services',{p_order_id:id,p_vehicle_id:vid,p_driver_id:did,p_km:km,p_tow:tow,p_received:received,p_extra_work:document.getElementById('extraWork_'+id)?.value||'',p_extra_pay:extra,p_comment:document.getElementById('payComment_'+id)?.value||'',p_contract_price:contract,p_waiting_hours:raReadHourly(id).waiting_hours,p_work_hours:raReadHourly(id).additional_work_hours,p_night_km:nightKm});
  alert('Pasūtījums pabeigts. Alga €'+raAmount(r.driver_pay)+'. ADAC €'+raAmount(r.partner_debt));
  if(sessionMode==='vehicle')await loadVehicleOrders();else await loadDriverOrders();
  }catch(e){alert(e.message);}finally{raTestFinishing.delete(id);}
@@ -2742,7 +2743,7 @@ function raContractPrice(order,tariffs){
   );
 
   const net=Math.round(
-    (serviceAmount+extraCents/100+Number.EPSILON)*100
+    (serviceAmount+extraCents/100+raHourlyPrice(order,t)+Number.EPSILON)*100
   )/100;
 
   if(net<=0){
@@ -3114,7 +3115,7 @@ async function raExportClientExcel() {
       }
       const vehicle = vehicles.get(String(o.vehicle_id));
       const vehicleName = vehicle ? [vehicle.name,vehicle.plate].filter(Boolean).join(' ') : '';
-      const notes = [o.problem,o.extra_work,o.ra_service_note,o.customer_payment_comment,
+      const notes = [o.waiting_hours?'Gaidīšana '+o.waiting_hours+' h':'',o.additional_work_hours?'Papilddarbi '+o.additional_work_hours+' h':'',o.problem,o.extra_work,o.ra_service_note,o.customer_payment_comment,
         ...extras.filter(x => x.code !== 'jurmala').map(x => x.note ? x.code+': '+x.note : ''),
         issue ? 'PĀRBAUDĪT: '+issue : ''].filter(Boolean).join('; ');
       const row = sheet.addRow([
@@ -3302,16 +3303,16 @@ async function raSaveRoster(){
  }catch(e){alert(e.message||e);b.disabled=false;}
 }
 
-const raTariffFields={technical_day_price:'tariffTechDay',technical_night_price:'tariffTechNight',day_base:'tariffDayBase',night_base:'tariffNightBase',day_km_rate:'tariffDayKm',night_km_rate:'tariffNightKm',van_day_base:'tariffVanDayBase',van_night_base:'tariffVanNightBase',van_day_km_rate:'tariffVanDayKm',van_night_km_rate:'tariffVanNightKm',tow_in_rate:'tariffTow',tow_in_mode:'tariffTowMode',jurmala_fee:'tariffJurmala',minimum_price:'tariffMin',vat_rate:'tariffVat',note:'tariffNote'};
+const raTariffFields={waiting_day_rate:'tariffWaitDay',waiting_night_rate:'tariffWaitNight',work_day_rate:'tariffWorkDay',work_night_rate:'tariffWorkNight',technical_day_price:'tariffTechDay',technical_night_price:'tariffTechNight',day_base:'tariffDayBase',night_base:'tariffNightBase',day_km_rate:'tariffDayKm',night_km_rate:'tariffNightKm',van_day_base:'tariffVanDayBase',van_night_base:'tariffVanNightBase',van_day_km_rate:'tariffVanDayKm',van_night_km_rate:'tariffVanNightKm',tow_in_rate:'tariffTow',tow_in_mode:'tariffTowMode',jurmala_fee:'tariffJurmala',minimum_price:'tariffMin',vat_rate:'tariffVat',note:'tariffNote'};
 async function raEditClientTariff(id=null){
  const cid=Number(document.getElementById('tariffClient').value);if(!cid)return;
  try{
- for(const [key,field] of Object.entries(raTariffFields))document.getElementById(field).value=key.startsWith('technical_')?'':key==='note'?'':key==='tow_in_mode'?'per_item':key==='vat_rate'?21:0;
+ for(const [key,field] of Object.entries(raTariffFields))document.getElementById(field).value=(key.startsWith('technical_')||key.startsWith('waiting_')||key.startsWith('work_'))?'':key==='note'?'':key==='tow_in_mode'?'per_item':key==='vat_rate'?21:0;
  document.getElementById('tariffFrom').value=raV8Today();
  const rows=await raClientTariffs(cid);let t;
  if(id!==null)t=rows.find(x=>x.id===id);else if(rows.length)t=raSelectTariff(rows,cid,raV8Today());
  if(!t){document.getElementById('tariffMsg').textContent='Klientam vēl nav tarifa. Ievadi cenas.';return;}
- for(const [key,field] of Object.entries(raTariffFields))document.getElementById(field).value=t[key]??(key.startsWith('technical_')?'':key==='note'?'':key==='tow_in_mode'?'per_item':key.includes('base')?(t[key.replace('van_','')]??t.city_base??0):key.includes('km_rate')?(t[key.replace('van_','')]??t.km_rate??0):0);
+ for(const [key,field] of Object.entries(raTariffFields))document.getElementById(field).value=t[key]??((key.startsWith('technical_')||key.startsWith('waiting_')||key.startsWith('work_'))?'':key==='note'?'':key==='tow_in_mode'?'per_item':key.includes('base')?(t[key.replace('van_','')]??t.city_base??0):key.includes('km_rate')?(t[key.replace('van_','')]??t.km_rate??0):0);
  document.getElementById('tariffFrom').value=raV8Today();
  document.getElementById('tariffMsg').textContent='Ielādētas esošās cenas. Izmaiņas saglabās jaunu tarifu no izvēlētā datuma; agrākie tarifi un saglabātie rēķini paliek vēsturē.';
  }catch(e){document.getElementById('tariffMsg').textContent=e.message||e;}
@@ -3330,7 +3331,7 @@ async function raLoadServiceChoices(){
   document.getElementById('client').closest('.field').after(field);
  }
  const previous=select.value;
- select.innerHTML='<option value="towing">Autoevakuācija</option>';select.disabled=true;
+ select.innerHTML='<option value="towing">Autoevakuācija</option><option value="technical" disabled>Tehniskā palīdzība — vadībai jānorāda tarifs</option>';select.disabled=true;
  try{
   const c=await db.from('clients').select('payment_type').eq('id',cid).maybeSingle();
   if(c.error)throw c.error;
@@ -3338,7 +3339,7 @@ async function raLoadServiceChoices(){
   const t=raSelectTariff(await raClientTariffs(cid),cid,raV8Today());
   if(seq!==raServiceChoiceSeq)return;
   if(Number(t.technical_day_price)>0&&Number(t.technical_night_price)>0){
-   const opt=document.createElement('option');opt.value='technical';opt.textContent='Tehniskā palīdzība';select.appendChild(opt);
+   const opt=document.createElement('option');opt.value='technical';opt.textContent='Tehniskā palīdzība';select.options[1].remove();select.appendChild(opt);
    if(previous==='technical')select.value=previous;
   }
  }catch(e){console.warn('Technical assistance tariff:',e.message||e);}
@@ -3359,8 +3360,121 @@ function raTechnicalPrice(o,t){
  if(!Array.isArray(extras))throw Error('Nederīgas papildmaksas.');
  let cents=0;for(const e of extras){if(!['jurmala','parking','permit','other'].includes(e.code)||!Number.isSafeInteger(e.cents)||e.cents<=0)throw Error('Nederīga papildmaksa.');cents+=e.cents;}
  const jurmala=o.jurmala_entry&&!extras.some(e=>e.code==='jurmala')?raTariffNumber(t.jurmala_fee,0):0;
- return {net:Math.round((base+jurmala+cents/100+Number.EPSILON)*100)/100,vat_rate:raTariffNumber(t.vat_rate,21),tariff:t};
+ return {net:Math.round((base+jurmala+cents/100+raHourlyPrice(o,t)+Number.EPSILON)*100)/100,vat_rate:raTariffNumber(t.vat_rate,21),tariff:t};
 }
+
+/* Hourly customer services and audited full-order correction. */
+function raHourlyPrice(o,t){
+ const w=Number(o.waiting_hours||0),a=Number(o.additional_work_hours||0);
+ if(![w,a].every(x=>Number.isFinite(x)&&x>=0&&x<=1000))throw Error('Nederīgs stundu skaits');
+ if(!w&&!a)return 0;
+ const src=o.service_date||o.order_date||o.created_at;
+ const h=/^\d{4}-\d{2}-\d{2}$/.test(String(src))?12:Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Riga',hour:'2-digit',hourCycle:'h23'}).format(new Date(src)));
+ const p=o.night_service||h>=22||h<7?'night':'day';
+ const rate=(key,qty)=>qty?qty*raTariffNumber(t[key+'_'+p+'_rate']):0;
+ return Math.round((rate('waiting',w)+rate('work',a)+Number.EPSILON)*100)/100;
+}
+function raHourlyInputs(id,o){return `<fieldset><legend>Pakalpojumi klienta rēķinam</legend>${[['Wait','Gaidīšana','waiting_hours'],['Work','Papilddarbi','additional_work_hours']].map(([key,title,field])=>`<label><input id="ra${key}Enabled_${id}" type="checkbox" ${Number(o[field])>0?'checked':''} onchange="raToggleHours('${key}','${id}')"> ${title}</label><label class="field" id="ra${key}Field_${id}" ${Number(o[field])>0?'':'hidden style="display:none"'}>Stundas (piem., 1 vai 0.5)<input id="ra${key}Hours_${id}" type="number" min="0.01" max="1000" step="0.01" value="${Number(o[field])||1}"></label>`).join('')}<small>Stundas × klienta dienas/nakts tarifs. Šīs summas nav automātiska piemaksa vadītājam.</small></fieldset>`;}
+function raToggleHours(key,id){const el=document.getElementById(`ra${key}Field_${id}`);el.hidden=!document.getElementById(`ra${key}Enabled_${id}`).checked;el.style.display=el.hidden?"none":"";}
+function raReadHourly(id){
+ const r={};for(const [key,field] of [['Wait','waiting_hours'],['Work','additional_work_hours']]){
+ const checked=document.getElementById(`ra${key}Enabled_${id}`)?.checked;
+ const n=checked?Number(String(document.getElementById(`ra${key}Hours_${id}`)?.value||'').replace(',','.')):0;
+ if(!Number.isFinite(n)||n<0||n>1000||(checked&&!n))throw Error('Norādi pakalpojuma stundas (vairāk par 0, ne vairāk par 1000).');r[field]=n;
+ }return r;
+}
+function raComment(o){
+ const lines=[];if(o.customer_payment_comment)lines.push('Vadītāja komentārs: '+o.customer_payment_comment);
+ if(o.extra_work)lines.push('Papilddarbi: '+o.extra_work);
+ if(Number(o.waiting_hours))lines.push('Gaidīšana: '+o.waiting_hours+' h');
+ if(Number(o.additional_work_hours))lines.push('Papilddarbu laiks: '+o.additional_work_hours+' h');
+ return lines.length?'<div style="white-space:pre-wrap;min-width:180px;margin-top:8px">'+lines.map(raEscape).join('<br>')+'</div>':'';
+}
+function raLedgerStatus(s){return `<p class="notice">${s.last_settlement_at?'Pēdējais saglabātais norēķins: '+raEscape(new Date(s.last_settlement_at).toLocaleString('lv-LV')):'Šim vadītājam vēl nav saglabāta norēķina.'}<br>Pārbaudīts: ${raEscape(new Date().toLocaleTimeString('lv-LV'))} <button onclick="raRefreshAccounting(true)">ATJAUNOT</button></p>`;}
+function raSettlementHistory(s){return `<details data-ra-key="salary-settlements"><summary>Saglabāto norēķinu vēsture (pēdējie 30)</summary>${(s.settlements||[]).map(x=>`<p>#${Number(x.id)} · ${raEscape(new Date(x.closed_at).toLocaleString('lv-LV'))}<br>Alga €${raAmount(x.driver_salary)} · Dispečeram €${raAmount(x.company_cash)}</p>`).join('')||'<p>Nav saglabātu norēķinu.</p>'}</details>`;}
+let raAccountingBusy=false;
+async function raRefreshAccounting(){
+ if(raAccountingBusy||sessionMode!=='vehicle'||!vehicleId)return;
+ raAccountingBusy=true;const vid=vehicleId,did=currentVehicleDriverId;
+ try{const s=await getShiftData(vid);if(vid!==vehicleId||did!==currentVehicleDriverId||String(s.driver_id)!==String(did))return;await loadVehicleCash(s);await loadVehicleSalary(s);}
+ catch(e){for(const id of ['vehicleCashBox','vehicleSalaryBox']){const el=document.getElementById(id);if(el)raMobileError(el,'Atlikums nav atjaunots: '+e.message);}}
+ finally{raAccountingBusy=false;}
+}
+function raBroadcastLedgerChange(){try{localStorage.setItem('ra-ledger-change',String(Date.now()));}catch(e){console.warn('Ledger refresh signal unavailable');}}
+window.addEventListener('storage',e=>{if(e.key==='ra-ledger-change')raRefreshAccounting();});
+async function raGoSettlement(did){
+ const r=await db.from('vehicles').select('id').eq('current_driver_id',did).eq('active',true);
+ if(r.error){alert(r.error.message);return;}
+ if(r.data?.length!==1){alert('Norēķinam vispirms izvēlies vadītāja pašreizējo evakuatoru maiņas lapā.');show('shiftSettlement');return;}
+ // Avoid the asynchronous automatic selector reload in show().
+ document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('shiftSettlement').classList.add('active');
+ await loadSettlementVehicles();document.getElementById('settleVehicle').value=String(r.data[0].id);await loadSettlementPreview();
+}
+let raEditState=null;
+if(typeof db!=='undefined')db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){raEditState=null;document.getElementById('raEditScreen')?.remove();}});
+async function editOrder(id){return raOpenOrderForm(id,'dispatcher');}
+async function raCorrectCompleted(id,origin='dispatcher'){return raOpenOrderForm(id,origin);}
+function raEditField(key,label,type='text'){return `<label class="field">${raEscape(label)}<input id="raEdit_${key}" type="${type}" ${type==='number'?'min="0" max="1000000" step="0.01"':'maxlength="2000"'}></label>`;}
+async function raOpenOrderForm(id,origin){
+ try{
+ const [r,cs,vs,ds]=await Promise.all([db.from('orders').select('*').eq('id',id).single(),db.from('clients').select('id,name,payment_type,active').order('id'),db.from('vehicles').select('id,name,plate,active').order('id'),db.from('drivers').select('id,name,active').order('id')]);
+ for(const x of [r,cs,vs,ds])if(x.error)throw x.error;
+ const o=r.data;if(o.status==='cancelled')throw Error('Atcelts pasūtījums saglabāts vēsturē.');
+ raEditState={o,origin,clients:cs.data,preview:null,version:0};
+ let host=document.getElementById('raEditScreen');if(!host){host=document.createElement('section');host.id='raEditScreen';host.className='screen';document.getElementById('orders').parentElement.appendChild(host);}
+ const sel=(key,label,rows,empty=false)=>`<label class="field">${label}<select id="raEdit_${key}">${empty?'<option value="">Nav piešķirts</option>':''}${rows.filter(x=>x.active||String(x.id)===String(o[key])).map(x=>`<option value="${Number(x.id)}">${raEscape(x.name+(x.plate?' — '+x.plate:''))}</option>`).join('')}</select></label>`;
+ host.innerHTML=`<div class="panel"><h2>Labot pasūtījumu #${Number(o.id)}</h2><p>${raEscape(statusLv(o.status))}</p>${raComment(o)}<form id="raEditForm"><div class="form">${sel('client_id','Klients',cs.data)}${sel('vehicle_id','Evakuators',vs.data,true)}${sel('driver_id','Vadītājs',ds.data,true)}<label class="field">Pakalpojums<select id="raEdit_service_kind"><option value="towing">Autoevakuācija</option><option value="technical">Tehniskā palīdzība (vajadzīgs klienta tarifs)</option></select></label><label class="field">Transportlīdzeklis<select id="raEdit_transport_type"><option value="car">Vieglais auto</option><option value="van">Buss</option></select></label>${[['phone','Klienta telefons'],['car','Automašīna'],['plate','Valsts numurs'],['problem','Problēma'],['pickup','No adreses'],['destination','Uz adresi'],['wheels','Riteņi'],['neutral','Neitrālais pārnesums'],['steering','Stūre']].map(x=>raEditField(...x)).join('')}${[['kilometers','Kopējie km (diena + nakts)'],['night_kilometers','No kopējiem km — nakts km'],['tow_ins','Ratiņu skaits'],['price','Cena klientam, €'],['cash_received','Faktiski saņemtā skaidrā nauda, €'],['our_share','Mūsu daļa ADAC, €'],['extra_work_amount','Saskaņotā piemaksa vadītājam, €']].map(x=>raEditField(...x,'number')).join('')}${raEditField('extra_work','Papilddarbu apraksts')}<label><input type="checkbox" id="raEdit_night_service"> Nakts tarifs klientam</label><label><input type="checkbox" id="raEdit_jurmala_entry"> Iebraukšana Jūrmalā</label></div>${raHourlyInputs('edit',o)}<p id="raEditKmHint" class="muted">Nakts km ir daļa no kopējiem kilometriem, nevis papildu nobraukums.</p><fieldset><legend>Citi izdevumi klientam</legend>${Object.entries(raExtraTypes).map(([code,label])=>{const e=(o.extra_charges||[]).find(x=>x.code===code);return `<div><label><input id="raEditExtra_${code}" type="checkbox" ${e?'checked':''}> ${raEscape(label)}</label><input aria-label="Summa eiro" id="raEditAmount_${code}" type="number" min="0.01" step="0.01" value="${e?e.cents/100:code==='jurmala'?5.28:''}" ${code==='jurmala'?'readonly':''}><input aria-label="Apraksts" id="raEditNote_${code}" maxlength="200" value="${raEscape(e?.note||'')}"></div>`;}).join('')}</fieldset><p class="notice">Cena klientam un saņemtā nauda ir atsevišķas summas. Cenas maiņa nenozīmē, ka klients samaksāja. Slēgta pasūtījuma starpība nonāk pašreizējā norēķinā; iepriekšējā izmaksa saglabājas.</p><button type="button" onclick="raEditReprice()">APRĒĶINĀT KLIENTA CENU PĒC TARIFA</button>${raEditField('reason','Labošanas iemesls (obligāts)')}<button class="primary" type="submit">PĀRBAUDĪT IZMAIŅAS</button><button type="button" onclick="raCloseOrderForm()">ATPAKAĻ</button></form><div id="raEditResult" aria-live="polite"></div></div>`;
+ for(const key of ['client_id','vehicle_id','driver_id','service_kind','transport_type','phone','car','plate','problem','pickup','destination','wheels','neutral','steering','kilometers','night_kilometers','tow_ins','price','cash_received','our_share','extra_work_amount','extra_work'])document.getElementById('raEdit_'+key).value=o[key]??'';
+ for(const key of ['night_service','jurmala_entry'])document.getElementById('raEdit_'+key).checked=!!o[key];
+ if(o.status==='completed')for(const key of ['client_id','vehicle_id','driver_id','service_kind'])document.getElementById('raEdit_'+key).disabled=true;
+ const pt=cs.data.find(c=>String(c.id)===String(o.client_id))?.payment_type;
+ document.getElementById('raEdit_our_share').disabled=pt!=='partner';
+ document.getElementById('raEdit_price').readOnly=!['cash','partner'].includes(pt);
+ document.getElementById('raEdit_client_id').addEventListener('change',()=>{const p=cs.data.find(c=>String(c.id)===document.getElementById('raEdit_client_id').value)?.payment_type;document.getElementById('raEdit_price').readOnly=!['cash','partner'].includes(p);document.getElementById('raEdit_our_share').disabled=p!=='partner';});
+ document.getElementById('raEditForm').onsubmit=e=>{e.preventDefault();raPreviewOrderForm();};
+ document.getElementById('raEditForm').addEventListener('input',()=>{raEditState.preview=null;raEditState.version++;document.getElementById('raEditResult').replaceChildren();});
+ // An all-night route remains all-night when total distance is corrected; mixed routes require explicit input.
+ let lastKm=Number(o.kilometers);
+ document.getElementById('raEdit_kilometers').addEventListener('input',e=>{const n=document.getElementById('raEdit_night_kilometers');if(lastKm>0&&Number(n.value)===lastKm){n.value=e.target.value;document.getElementById('raEditKmHint').textContent='Visi iepriekšējie km bija naktī; nakts km pielāgoti kopējiem. Vajadzības gadījumā maini nakts daļu.';}lastKm=Number(e.target.value);});
+ show('raEditScreen');host.scrollIntoView({block:'start'});
+ }catch(e){alert('Neizdevās atvērt pasūtījumu: '+e.message);}
+}
+function raEditValues(){
+ const out={};const value=k=>document.getElementById('raEdit_'+k).value;
+ for(const k of ['client_id','driver_id','vehicle_id'])out[k]=value(k)?Number(value(k)):null;
+ for(const k of ['service_kind','transport_type','phone','car','plate','problem','pickup','destination','wheels','neutral','steering','extra_work'])out[k]=value(k).trim();
+ for(const k of ['kilometers','night_kilometers','tow_ins','price','cash_received','our_share','extra_work_amount']){out[k]=Number(value(k).replace(',','.'));if(!Number.isFinite(out[k])||out[k]<0||out[k]>1000000)throw Error('Pārbaudi summas un kilometrus');}
+ if(!value('night_kilometers').trim())throw Error('Norādi nakts kilometrus, arī ja tie ir 0.');
+ if(out.night_kilometers>out.kilometers)throw Error('Nakts km nedrīkst pārsniegt kopējos km.');
+ if(!Number.isInteger(out.tow_ins)||out.tow_ins>4)throw Error('Ratiņu skaits: 0–4.');
+ for(const k of ['night_service','jurmala_entry'])out[k]=document.getElementById('raEdit_'+k).checked;
+ Object.assign(out,raReadHourly('edit'));
+ if(out.additional_work_hours&&!out.extra_work)throw Error('Apraksti papilddarbus.');
+ out.extra_charges=Object.keys(raExtraTypes).filter(c=>document.getElementById('raEditExtra_'+c).checked).map(code=>({code,cents:Math.round(Number(document.getElementById('raEditAmount_'+code).value)*100),note:document.getElementById('raEditNote_'+code).value.trim()}));raExtraCents(out.extra_charges);
+ return out;
+}
+async function raEditReprice(){try{const values=raEditValues(),c=raEditState.clients.find(x=>String(x.id)===String(values.client_id));if(['cash','partner'].includes(c?.payment_type))throw Error('Šim klientam cenu un mūsu daļu norāda pēc vienošanās.');const p=raContractPrice({...raEditState.o,...values},await raClientTariffs(values.client_id));document.getElementById('raEdit_price').value=p.net;raEditState.preview=null;document.getElementById('raEditResult').textContent='Cena pēc tarifa: €'+raAmount(p.net)+'. Faktiski saņemtā nauda nav mainīta.';}catch(e){document.getElementById('raEditResult').textContent=e.message;}}
+async function raPreviewOrderForm(){
+ const box=document.getElementById('raEditResult'),state=raEditState,version=state?.version;try{
+ const values=raEditValues(),reason=document.getElementById('raEdit_reason').value.trim();if(!reason)throw Error('Norādi labošanas iemeslu.');
+ const client=raEditState.clients.find(x=>String(x.id)===String(values.client_id));
+ if(!client)throw Error('Izvēlies klientu.');
+ if(!['cash','partner'].includes(client.payment_type)){values.price=raContractPrice({...raEditState.o,...values},await raClientTariffs(values.client_id)).net;document.getElementById('raEdit_price').value=values.price;}
+ const args={p_order_id:raEditState.o.id,p_values:values,p_reason:reason,p_apply:false};
+ const r=await raTestRPC('ra_save_order_form',args);
+ if(raEditState!==state)return;
+ if(state.version!==version)throw Error('Forma ir mainīta. Pārbaudi izmaiņas vēlreiz.');
+ raEditState.preview={...args,p_apply:true,p_expected:r.expected};
+ box.innerHTML=`<div class="notice"><h3>Izmaiņu priekšskatījums</h3>Alga: €${raAmount(r.old_salary)} → €${raAmount(r.new_salary)}<br>Algas starpība: €${raAmount(r.salary_delta)}<br>Kases starpība: €${raAmount(r.cash_delta)}<br>ADAC starpība: €${raAmount(r.adac_delta)}<p>Pašreizējā norēķinā tiek ierakstīta tikai starpība.</p><button class="green" id="raEditConfirm" onclick="raApplyOrderForm()">APSTIPRINĀT UN SAGLABĀT</button></div>`;
+ }catch(e){box.textContent=e.message;}
+}
+async function raApplyOrderForm(){
+ const args=raEditState?.preview;if(!args)return;const b=document.getElementById('raEditConfirm');if(b?.disabled)return;if(b)b.disabled=true;
+ const controls=[...document.getElementById('raEditForm').querySelectorAll('input,select,button')].map(el=>[el,el.disabled]);controls.forEach(([el])=>el.disabled=true);
+ try{await raTestWrite('ra_save_order_form',args);raEditState.preview=null;raBroadcastLedgerChange();document.getElementById('raEditResult').textContent='Saglabāts. Atgriezies sarakstā, lai redzētu pasūtījumu.';document.getElementById('raEditForm').querySelectorAll('input,select,button').forEach(x=>x.disabled=true);const back=document.createElement('button');back.textContent='ATGRIEZTIES';back.onclick=raCloseOrderForm;document.getElementById('raEditResult').append(back);}
+ catch(e){document.getElementById('raEditResult').append(document.createTextNode(' '+e.message));controls.forEach(([el,disabled])=>el.disabled=disabled);if(b)b.disabled=false;}
+}
+function raCloseOrderForm(){const origin=raEditState?.origin;raEditState=null;show(origin==='owner'?'ownerClients':'orders');}
 
 </script>
 </body>
