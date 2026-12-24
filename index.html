@@ -3603,6 +3603,7 @@ async function raOpenOrderForm(id,origin){
  // An all-night route remains all-night when total distance is corrected; mixed routes require explicit input.
  let lastKm=Number(o.kilometers);
  document.getElementById('raEdit_kilometers').addEventListener('input',e=>{const n=document.getElementById('raEdit_night_kilometers');if(lastKm>0&&Number(n.value)===lastKm){n.value=e.target.value;document.getElementById('raEditKmHint').textContent='Visi iepriekšējie km bija naktī; nakts km pielāgoti kopējiem. Vajadzības gadījumā maini nakts daļu.';}lastKm=Number(e.target.value);});
+ try{raEditState.initialFields=raEditValues()}catch{raEditState.initialFields=null}
  show('raEditScreen');host.scrollIntoView({block:'start'});
  }catch(e){alert('Neizdevās atvērt pasūtījumu: '+e.message);}
 }
@@ -3626,18 +3627,27 @@ function raManualValues(raw){
  if(!/^[0-9]+(?:[.][0-9]{1,2})?$/.test(value)||Number(value)>1000000)throw Error('Ievadi algu eiro, piemēram, 0 vai 50,00.');
  return {manual_pay:Number(value)};
 }
+function kmOnlyValues(state,v){
+ const initial=state.initialFields
+ if(!initial||state.o.status!=='completed'||v.salary_mode!=='keep')return v
+ if(v.kilometers===Number(state.o.kilometers)&&v.night_kilometers===Number(state.o.night_kilometers))return v
+ for(const key of new Set([...Object.keys(v),...Object.keys(initial)])){
+  if(key!=='kilometers'&&key!=='night_kilometers'&&JSON.stringify(v[key])!==JSON.stringify(initial[key]))return v
+ }
+ return {kilometers:v.kilometers,night_kilometers:v.night_kilometers,salary_mode:'keep'}
+}
 async function raPreviewOrderForm(){
  const manual=document.getElementById('raSalaryPanel')?.hidden===false;
  const box=document.getElementById('raEditResult'),state=raEditState,version=state?.version;try{
  const values=manual?raManualValues(document.getElementById('raManualPay').value):raEditValues(),reason=document.getElementById(manual?'raManualReason':'raEdit_reason').value.trim();if(!reason)throw Error('Norādi labošanas iemeslu.');
  const client=raEditState.clients.find(x=>String(x.id)===String(values.client_id));
  if(!manual&&!client)throw Error('Izvēlies klientu.');
- const args={p_order_id:raEditState.o.id,p_values:values,p_reason:reason,p_apply:false};
+ const args={p_order_id:raEditState.o.id,p_values:!manual&&client.payment_type&&!['cash','partner'].includes(client.payment_type)?kmOnlyValues(state,values):values,p_reason:reason,p_apply:false};
  const r=await raTestRPC('ra_save_order_form',args);
  if(raEditState!==state)return;
  if(state.version!==version)throw Error('Forma ir mainīta. Pārbaudi izmaiņas vēlreiz.');
  raEditState.preview={...args,p_apply:true,p_expected:r.expected};
- box.innerHTML=`<div class="notice"><h3>Izmaiņu priekšskatījums</h3>Cena klientam €${raAmount(r.customer_price)}<br>Alga: €${raAmount(r.old_salary)} → €${raAmount(r.new_salary)}<br>Algas starpība: €${raAmount(r.salary_delta)}<br>Kases starpība: €${raAmount(r.cash_delta)}<br>ADAC starpība: €${raAmount(r.adac_delta)}<p>Pašreizējā norēķinā tiek ierakstīta tikai starpība.</p><button class="green" id="raEditConfirm" onclick="raApplyOrderForm()">${state.o.status==="completed"?"PIEPRASĪT LABOJUMU":"APSTIPRINĀT UN SAGLABĀT"}</button></div>`;
+ box.innerHTML=`<div class="notice"><h3>Izmaiņu priekšskatījums</h3>${r.km_without_tariff?"<strong>Nav tarifa pakalpojuma datumam. Klienta cena netiks mainīta. Pirms rēķina pārbaudi tarifu.</strong>":"Cena klientam €"+raAmount(r.customer_price)}<br>Alga: €${raAmount(r.old_salary)} → €${raAmount(r.new_salary)}<br>Algas starpība: €${raAmount(r.salary_delta)}<br>Kases starpība: €${raAmount(r.cash_delta)}<br>ADAC starpība: €${raAmount(r.adac_delta)}<p>Pašreizējā norēķinā tiek ierakstīta tikai starpība.</p><button class="green" id="raEditConfirm" onclick="raApplyOrderForm()">${state.o.status==="completed"?"PIEPRASĪT LABOJUMU":"APSTIPRINĀT UN SAGLABĀT"}</button></div>`;
  }catch(e){box.textContent=e.message;}
  box.hidden=false;box.scrollIntoView({block:"nearest"});
 }
