@@ -3,10 +3,11 @@ self.addEventListener('activate', event => event.waitUntil(self.clients.claim())
 
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  const url = event.notification.data && event.notification.data.url ? event.notification.data.url : '/'; 
+  const target=new URL(event.notification.data?.url||'/',self.location.origin);
+  const url=target.origin===self.location.origin?target.href:'/'; 
   event.waitUntil(clients.matchAll({type:'window', includeUncontrolled:true}).then(list => {
     for (const client of list) {
-      if ('focus' in client) { client.navigate(url); return client.focus(); }
+      if ('focus' in client) { return client.focus(); }
     }
     if (clients.openWindow) return clients.openWindow(url);
   }));
