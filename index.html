@@ -1420,7 +1420,7 @@ async function loadVehicleCash(shared=null){
       <div class="cash-card">Karte / bezskaidras izmaksas<br><b>€${s.cashlessExpenses.toFixed(2)}</b></div>
       <div class="cash-card">Kasē pirms algas<br><b>€${s.cashBeforeSalary.toFixed(2)}</b></div>
       <div class="cash-card">Mana samaksa<br><b>€${s.salary.toFixed(2)}</b></div>
-      <div class="cash-card">Dispečeram pēc algas<br><b>€${s.toDispatcher.toFixed(2)}</b></div>
+      <div class="cash-card">${direction2(s.toDispatcher)} (ar atlikumu)<br><b>€${Math.abs(s.toDispatcher).toFixed(2)}</b></div>
     </div><div class="muted" style="margin-top:10px">Kartes/bezskaidras izmaksas tiek uzrādītas maiņas lapā, bet skaidras naudas kasi nesamazina.</div>
     <h4>Pievienot izdevumu</h4><div class="form"><label class="field">Summa, €<input id="cashExpenseAmount" type="number" min="0" step="0.01"></label><label class="field">Par ko?<input id="cashExpenseDescription" placeholder="Degviela, mazgāšana, pirkums..."></label><label class="field">Apmaksa<select id="cashExpensePaymentType"><option value="cash">Skaidra nauda</option><option value="cashless">Karte / bezskaidra</option></select></label></div>
     <button class="primary" style="margin-top:10px;width:100%" onclick="addCashExpense()">PIEVIENOT IZDEVUMU</button><div id="cashExpenseMsg" style="margin-top:8px"></div>
@@ -1795,7 +1795,7 @@ async function loadVehicleSalary(shared=null){
         <div class="finance-card">Kopā km<br><b>${totalKm.toFixed(1)} km</b></div>
         <div class="finance-card">Dienas samaksa<br><b>€${dayPay.toFixed(2)}</b></div>
         <div class="finance-card">Nakts / brīvdienu samaksa<br><b>€${nightPay.toFixed(2)}</b></div>
-        <div class="finance-card">Kopā samaksa<br><b>€${Number(ledger.salary).toFixed(2)}</b></div>
+        <div class="finance-card">Iepriekšējais atlikums · ${direction2(ledger.carry||0)}<br><b>${euro2(Math.abs(ledger.carry||0))}</b></div><div class="finance-card">${direction2(ledger.toDispatcher)}<br><b>${euro2(Math.abs(ledger.toDispatcher))}</b></div><div class="finance-card">Aprēķinātā alga<br><b>€${Number(ledger.salary).toFixed(2)}</b></div>
         <div class="finance-card">Ratiņi<br><b>${totalRt}</b></div>
       </div>
 
@@ -3562,7 +3562,7 @@ function raComment(o){
  return lines.length?'<div style="white-space:pre-wrap;min-width:180px;margin-top:8px">'+lines.map(raEscape).join('<br>')+'</div>':'';
 }
 function raLedgerStatus(s){return `<p class="notice">${s.last_settlement_at?'Pēdējais saglabātais norēķins: '+raEscape(new Date(s.last_settlement_at).toLocaleString('lv-LV')):'Šim vadītājam vēl nav saglabāta norēķina.'}<br>Pārbaudīts: ${raEscape(new Date().toLocaleTimeString('lv-LV'))} <button onclick="raRefreshAccounting(true)">ATJAUNOT</button></p>`;}
-function raSettlementHistory(s){return `<details data-ra-key="salary-settlements"><summary>Saglabāto norēķinu vēsture (pēdējie 30)</summary>${(s.settlements||[]).map(x=>`<p>#${Number(x.id)} · ${raEscape(new Date(x.closed_at).toLocaleString('lv-LV'))}<br>Alga €${raAmount(x.driver_salary)} · Dispečeram €${raAmount(x.company_cash)}</p>`).join('')||'<p>Nav saglabātu norēķinu.</p>'}</details>`;}
+function raSettlementHistory(s){return `<details data-ra-key="salary-settlements"><summary>Saglabāto norēķinu vēsture (pēdējie 30)</summary>${(s.settlements||[]).map(x=>`<p>#${Number(x.id)} · ${raEscape(new Date(x.closed_at).toLocaleString('lv-LV'))}<br>Alga €${raAmount(x.driver_salary)} · ${direction2(x.company_cash)} €${raAmount(Math.abs(x.company_cash))}<br>${balance28(Number(x.remaining||0))}</p>`).join('')||'<p>Nav saglabātu norēķinu.</p>'}</details>`;}
 let raAccountingBusy=false;
 async function raRefreshAccounting(){
  if(raAccountingBusy||sessionMode!=='vehicle'||!vehicleId)return;
@@ -3744,23 +3744,38 @@ async function finance2(){
  const active=r.data.filter(t=>Number(t.current_driver_id)===id)
  ledger2={s,id,vid:active.length===1?active[0].id:null,v}
  host.innerHTML='<h2>'+safe2(s.driver_name)+'</h2><p>'+(dates.length?fmt2(dates[0])+' — '+fmt2(dates.at(-1)):'Nav pabeigtu braucienu')+'</p><div class="grid2">'+[
- ['Pasūtījumi',rows.length],['Kopējais attālums',sum(o=>o.kilometers)+' km'],['Kompensācijas',euro2(adjs.filter(o=>o.ra_cancellation).reduce((a,o)=>a+Number(o.driver_pay||0),0))],['Diena / nakts',sum(o=>o.kilometers-o.night_kilometers)+' / '+sum(o=>o.night_kilometers)+' km'],['Ar papilddarbiem',rows.filter(jobs).length],['Pamatalga',euro2(s.salary-adj)],['Korekcijas',euro2(adjs.filter(o=>!o.ra_cancellation).reduce((a,o)=>a+Number(o.driver_pay||0),0))],['Alga kopā',euro2(s.salary)],['Saņemts',euro2(s.cashIncome)],['Izdevumi skaidrā',euro2(s.cashExpenses)],['Izdevumi ar karti',euro2(s.cashlessExpenses)],[direction2(s.toDispatcher),euro2(Math.abs(s.toDispatcher))]].map(x=>tile2(...x)).join('')+'</div><h3>Pārbaudi pasūtījumus</h3>'+
+ ['Pasūtījumi',rows.length],['Kopējais attālums',sum(o=>o.kilometers)+' km'],['Kompensācijas',euro2(adjs.filter(o=>o.ra_cancellation).reduce((a,o)=>a+Number(o.driver_pay||0),0))],['Diena / nakts',sum(o=>o.kilometers-o.night_kilometers)+' / '+sum(o=>o.night_kilometers)+' km'],['Ar papilddarbiem',rows.filter(jobs).length],['Pamatalga',euro2(s.salary-adj)],['Korekcijas',euro2(adjs.filter(o=>!o.ra_cancellation).reduce((a,o)=>a+Number(o.driver_pay||0),0))],['Alga kopā',euro2(s.salary)],['Saņemts',euro2(s.cashIncome)],['Izdevumi skaidrā',euro2(s.cashExpenses)],['Izdevumi ar karti',euro2(s.cashlessExpenses)],['Iepriekšējais atlikums · '+direction2(s.carry||0),euro2(Math.abs(s.carry||0))],[direction2(s.toDispatcher),euro2(Math.abs(s.toDispatcher))]].map(x=>tile2(...x)).join('')+'</div><h3>Pārbaudi pasūtījumus</h3>'+
  rows.map(o=>`<article class="item2"><b>#${Number(o.id)} · ${fmt2(o.completed_at)} · ${safe2(vehicles.get(Number(o.vehicle_id)))}</b><p>${safe2(o.pickup)} → ${safe2(o.destination)}<br>${Number(o.kilometers)} km · ${safe2(jobs(o)||'Evakuācija')} · Pamatalga ${euro2(o.driver_pay)}</p>${times2(o)}<button onclick="raOpenOrderForm(${Number(o.id)},'ledger')">Skatīt / labot</button></article>`).join('')+
  adjs.map(o=>'<p>'+(o.ra_cancellation?'Atcelšana':'Korekcija')+' #'+Number(o.id)+' · '+safe2(o.correction_reason||'')+' · '+euro2(o.driver_pay)+' · Kase '+euro2(o.cash_received||0)+'</p>').join('')+
  '<button onclick="const n=Number(prompt(\'Slēgtā izdevuma numurs\'));if(n>0)proposeExpense2(n)">Labot slēgtu izdevumu</button>'+s.expenses.map(e=>'<p>#'+Number(e.id)+' · '+safe2(e.description)+' · '+euro2(e.amount)+' <button onclick="proposeExpense2('+Number(e.id)+')">Labojuma pieprasījums</button></p>').join('')+
- (s.orders.length+s.expenses.length?'<button class="green" onclick="final2()">Veikt norēķinu</button>':'<p>Nav atvērtu pozīciju.</p>')+raSettlementHistory(s)
+ (s.orders.length+s.expenses.length||Number(s.carry)?'<button class="green" onclick="final2()">Veikt norēķinu</button>':'<p>Nav atvērtu pozīciju.</p>')+raSettlementHistory(s)
  }catch(e){if(v===version2)host.textContent=e.message}
+}
+function balance28(x){
+ return x===0?'Atlikums · 0,00 €':(x<0?'Uzņēmums vēl maksās vadītājam':'Vadītāja atlikums par labu uzņēmumam')+' · '+euro2(Math.abs(x))
 }
 function final2(){
  const snap=ledger2;if(!snap)return
  const {s,id,vid,v}=snap,n=Number(s.toDispatcher),d=el2('confirm2')
- d.innerHTML='<h2>'+safe2(s.driver_name)+'</h2>'+[['Skaidrā nauda',s.cashIncome],['Izdevumi skaidrā',s.cashExpenses],['Izdevumi ar karti',s.cashlessExpenses],['Alga ar korekcijām',s.salary],['Vadītājs nodod',Math.max(n,0)],['Uzņēmums izmaksā',Math.max(-n,0)]].map(([k,x])=>tile2(k,euro2(x))).join('')+'<p>Iepriekšējās atvērtās pozīcijas iekļautas. Atsevišķs sākuma atlikums nav pieejams.</p><h3>'+direction2(n)+' · '+euro2(Math.abs(n))+'</h3><p>Atlikums pēc pilna norēķina · 0,00 €</p><button id="cancel2">Atpakaļ</button> <button class="green" id="close2">'+(n>0?'Apstiprinu saņemšanu':n<0?'Apstiprinu izmaksu':'Slēgt bez maksājuma')+'</button><p id="msg2"></p>'
- el2('cancel2').onclick=()=>d.close()
- el2('close2').onclick=async function(){
- if(this.disabled||v!==version2||id!==Number(el2('payDriver').value))return
- this.disabled=true
- try{await raTestWrite('ra_test_close',{p_driver_id:id,p_vehicle_id:vid,p_token:s.token});raBroadcastLedgerChange();d.close();await finance2();el2('ledger2').insertAdjacentHTML('afterbegin','<p class="notice">✓ Norēķins saglabāts</p>')}
- catch(e){el2('msg2').textContent=e.message;await finance2()}
+ d.innerHTML='<h2>'+safe2(s.driver_name)+'</h2>'+[['Skaidrā nauda',s.cashIncome],['Izdevumi skaidrā',s.cashExpenses],['Izdevumi ar karti',s.cashlessExpenses],['Alga ar korekcijām',s.salary],['Vadītājs nodod',Math.max(n,0)],['Uzņēmums izmaksā',Math.max(-n,0)]].map(([k,x])=>tile2(k,euro2(x))).join('')+'<p>Iepriekšējais atlikums · '+direction2(s.carry||0)+' '+euro2(Math.abs(s.carry||0))+'</p><h3>'+direction2(n)+' · '+euro2(Math.abs(n))+'</h3><label>'+(n<0?'Faktiski izmaksāts vadītājam (€)':n>0?'Faktiski saņemts no vadītāja (€)':'Bez maksājuma')+'<input id="paid28" inputmode="decimal" value="'+Math.abs(n).toFixed(2)+'" '+(n===0?'readonly':'')+'></label><p class="notice" role="status" id="left28"></p><button id="cancel2">Atpakaļ</button> <button class="green" id="close2"></button><p id="msg2"></p>'
+ const input=el2('paid28'),ok=el2('close2'),back=el2('cancel2'),left=el2('left28')
+ let busy=false
+ function preview(){
+ const raw=input.value.trim().replace(',','.'),paid=Math.round(Number(raw)*100),actual=Math.sign(n)*paid,rest=(Math.round(n*100)-actual)/100
+ ok.disabled=busy||!/^\d+(?:\.\d{1,2})?$/.test(raw)||paid>100000000||(!paid&&!s.orders.length&&!s.expenses.length)||(!n&&paid!==0)
+ ok.textContent=paid?(n<0?'Izmaksāju ':'Saņēmu ')+euro2(paid/100):'Slēgt bez maksājuma'
+ left.textContent=ok.disabled?'Pārbaudi summu':(rest*n<0?(n<0?'Pārmaksa vadītājam (avanss) · ':'Uzņēmums atmaksās · ')+euro2(Math.abs(rest)):balance28(rest))+(rest?' · Pārcelts uz nākamo norēķinu':'')
+ return actual/100
+ }
+ input.oninput=preview;preview()
+ back.onclick=()=>d.close()
+ ok.onclick=async function(){
+ if(busy||v!==version2||id!==Number(el2('payDriver').value)){el2('msg2').textContent='Atjauno norēķinu';return}
+ const actual=preview()
+ if(ok.disabled||!confirm(s.driver_name+' · '+ok.textContent+' · '+left.textContent+'?'))return
+ busy=ok.disabled=input.disabled=back.disabled=true
+ try{const r=await raTestWrite('ra2_close_amount',{p_actual:actual,p_driver_id:id,p_vehicle_id:vid,p_token:s.token});raBroadcastLedgerChange();d.close();await finance2();if(id===Number(el2('payDriver').value))el2('ledger2').insertAdjacentHTML('afterbegin','<p class="notice">✓ Norēķins saglabāts · '+balance28(Number(r.remaining))+'</p>')}
+ catch(e){back.disabled=false;el2('msg2').textContent=e.message;await finance2()}
  };d.showModal()
 }
 async function request2(id){
@@ -3771,7 +3786,7 @@ async function request2(id){
  const reason=prompt('Labojuma iemesls');if(!reason?.trim())return
  try{await raTestRPC('ra2_propose',{p_id:id,p_field:field,p_value:Number(raw.replace(',','.')),p_reason:reason});alert(sessionMode==='owner'?'Labojums reģistrēts. Apstiprini vai atsauc to sadaļā Darbību vēsture.':'Labojuma pieprasījums nosūtīts vadībai.')}catch(e){alert(e.message)}
 }
-async function decide2(id,ok){const reply=prompt('Lēmuma pamatojums');if(!reply?.trim())return;try{await raTestRPC('ra2_decide',{p_id:id,p_ok:ok,p_reply:reply});await history2()}catch(e){alert(e.message)}}
+async function decide2(id,ok){const reply=prompt('Lēmuma pamatojums');if(!reply?.trim())return;try{await raTestRPC('ra2_decide',{p_id:id,p_ok:ok,p_reply:reply});await history2();if(el2("stats2")?.querySelector(".tariffRow"))await stats2()}catch(e){alert(e.message)}}
 const moneyLabel={collect:'Tieši ADAC',dispatcher:'No mašīnas dispečeram',hand:'Dispečers nodod ADAC',owner:'Nodots vadībai',cancel_pay:'Samaksa par atcelšanu'}
 function moneyBox(cash){
  const key=cash?'Cash':'Adac'
@@ -3896,12 +3911,12 @@ let tariffReturnId=null;
 function tariffRow(x){
  const id=Number(x.id)
  if(!Number.isSafeInteger(id)||id<1)return ''
- return '<div class="tariffRow"><div class="tariffInfo"><b>#'+id+' · '+safe2(x.client)+'</b><span>'+safe2(x.issue)+'</span></div><div class="tariffActions"><button type="button" class="primary" id="tariffEdit'+id+'" aria-label="Labot pasūtījumu #'+id+'" onclick="raOpenOrderForm('+id+',&quot;tariffReview&quot;)">Labot pasūtījumu</button><button type="button" aria-label="Pārbaudīt tarifu vēlreiz #'+id+'" onclick="retryTariffD('+id+')">Pārbaudīt vēlreiz</button></div></div>'
+ return '<div class="tariffRow"><div class="tariffInfo"><b>#'+id+' · '+safe2(x.client)+'</b><span>'+safe2(x.issue)+(x.charge!=null?' · Pasūtījums '+(x.stored==null?'—':euro2(x.stored))+' · Aprēķins '+euro2(x.charge):' · Pārbaudi tarifa derīguma datumus sadaļā Tarifi')+'</span></div><div class="tariffActions">'+(x.pending?'<b>Gaida apstiprinājumu · Darbību vēsture</b>':'<button type="button" class="primary" id="tariffEdit'+id+'" aria-label="Labot pasūtījumu #'+id+'" onclick="raOpenOrderForm('+id+',&quot;tariffReview&quot;)">Labot pasūtījumu</button><button type="button" aria-label="Pārbaudīt tarifu vēlreiz #'+id+'" onclick="retryTariffD('+id+')">Pārbaudīt vēlreiz</button>')+'</div></div>'
 }
 async function reviewToolsD(s){
  const info=await raTestRPC('ra2_review',{})
  const opts=(s.customers||[]).map(c=>'<option value="'+Number(c.id)+'">'+safe2(c.name)+'</option>').join('')
- return '<section class="panel"><h3>Tarifu pārbaude</h3>'+((info.issues||[]).map(tariffRow).join('')||'Nav neatrisinātu tarifu')+'<details><summary>Bankas maksājumi un sākuma atlikumi</summary><label>Klients<select id="customerD">'+opts+'</select></label><label>Datums<input type="date" id="dayD" value="'+raV8Today()+'"></label><label>Dokumenta numurs<input id="refD"></label><label>Summa (€)<input type="number" step="0.01" id="amountD"></label><button onclick="postD(false,this)">Saņemt maksājumu vai avansu</button><button onclick="postD(true,this)">Apstiprināt sākuma atlikumu (+ parāds, − avanss)</button><p><details><summary>Rēķinu un maksājumu sadalījums</summary><label>JSON masīvs, summas centos. Kopsummai jāsakrīt ar ievadīto atlikumu.<textarea id="itemsE" rows="5"></textarea></label></details> Sākuma atlikumu ievada tikai vienu reizi.</p>'+ (info.payments||[]).map(p=>'<p>#'+Number(p.id)+' · '+safe2(p.note)+' · '+euro2(p.amount)+' <button onclick="reverseBank2('+Number(p.id)+',this).then(stats2)">Stornēt</button></p>').join('')+'</details></section>'
+ return '<section class="panel"><h3>Tarifu pārbaude · '+(info.issues||[]).length+'</h3><p>Visi periodi. Summas bez PVN. Labojumu apstiprini sadaļā Darbību vēsture.</p>'+((info.issues||[]).map(tariffRow).join('')||'Nav neatrisinātu tarifu')+'<details><summary>Bankas maksājumi un sākuma atlikumi</summary><label>Klients<select id="customerD">'+opts+'</select></label><label>Datums<input type="date" id="dayD" value="'+raV8Today()+'"></label><label>Dokumenta numurs<input id="refD"></label><label>Summa (€)<input type="number" step="0.01" id="amountD"></label><button onclick="postD(false,this)">Saņemt maksājumu vai avansu</button><button onclick="postD(true,this)">Apstiprināt sākuma atlikumu (+ parāds, − avanss)</button><p><details><summary>Rēķinu un maksājumu sadalījums</summary><label>JSON masīvs, summas centos. Kopsummai jāsakrīt ar ievadīto atlikumu.<textarea id="itemsE" rows="5"></textarea></label></details> Sākuma atlikumu ievada tikai vienu reizi.</p>'+ (info.payments||[]).map(p=>'<p>#'+Number(p.id)+' · '+safe2(p.note)+' · '+euro2(p.amount)+' <button onclick="reverseBank2('+Number(p.id)+',this).then(stats2)">Stornēt</button></p>').join('')+'</details></section>'
 }
 async function postD(open,btn){
  btn.disabled=true
@@ -3924,7 +3939,7 @@ async function linkD(person){
 }
 async function retryTariffD(id){
  try{const p=await raTestRPC('ra_save_order_form',{p_order_id:id,p_values:{},p_reason:'Tarifa pārbaude'})
- if(confirm('Pārbaudītā cena bez PVN '+euro2(p.customer_price)+' · sagatavot labojumu?'))await raTestRPC('ra2_form_request',{p_id:id,p_values:{},p_reason:'Tarifa pārbaude',p_expected:p.expected})
+ if(confirm('Pārbaudītā cena bez PVN '+euro2(p.customer_price)+' · sagatavot labojumu?'))await raTestRPC('ra2_form_request',{p_id:id,p_values:{},p_reason:'Tarifa pārbaude',p_expected:p.expected}).then(()=>{alert('Labojums iesniegts. Apstiprini sadaļā Darbību vēsture.');return stats2()})
  }catch(e){alert(e.message)}
 }
 
