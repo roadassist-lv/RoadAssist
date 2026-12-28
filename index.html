@@ -59,6 +59,15 @@ main{padding:12px}
 #ownerClientReport .raReportAction{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:174px;white-space:normal;line-height:1.4}
 #ownerClientReport .raReportIssue{padding:9px 11px;background:#fff4e5;color:#793c00;border-left:3px solid #d78016;border-radius:6px;overflow-wrap:anywhere;white-space:normal;font-size:14px;line-height:1.4;text-align:left}
 #ownerClientReport .raReportAction button{position:static;margin:0;height:auto;white-space:normal;line-height:1.35}
+</style><style>
+#stats2 .tariffRow{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:14px 0;border-top:1px solid #dce6ec}
+#stats2 .tariffInfo{display:grid;gap:4px;flex:1 1 270px;min-width:0;overflow-wrap:anywhere}
+#stats2 .tariffInfo span{color:#485d70;font-size:14px;line-height:1.45}
+#stats2 .tariffActions{display:flex;gap:8px;flex-wrap:wrap}
+#stats2 .tariffActions button{margin:0;min-height:44px;width:auto;white-space:normal}
+#stats2 .tariffActions .primary{background:#007c78;color:white}
+#stats2 .tariffActions .primary:hover{background:#005e5c}
+@media(max-width:640px){#stats2 .tariffActions{width:100%}#stats2 .tariffActions button{flex:1 1 135px;padding:10px 8px}}
 </style></head>
 
 <body>
@@ -3668,7 +3677,7 @@ async function raApplyOrderForm(){
  try{if(raEditState.o.status==='completed'){await raTestRPC('ra2_form_request',{p_id:args.p_order_id,p_values:args.p_values,p_reason:args.p_reason,p_expected:args.p_expected});alert(sessionMode==='owner'?'Labojums reģistrēts. Apstiprini vai atsauc to sadaļā Darbību vēsture.':'Labojuma pieprasījums nosūtīts vadībai.');raCloseOrderForm();return}await raTestWrite('ra_save_order_form',args);raEditState.preview=null;raBroadcastLedgerChange();if(raEditState.origin==='ledger'){raCloseOrderForm();return}document.getElementById('raEditResult').textContent='Saglabāts. Atgriezies sarakstā, lai redzētu pasūtījumu.';document.getElementById('raEditForm').querySelectorAll('input,select,button').forEach(x=>x.disabled=true);const back=document.createElement('button');back.textContent='ATGRIEZTIES';back.onclick=raCloseOrderForm;document.getElementById('raEditResult').append(back);}
  catch(e){document.getElementById('raEditResult').append(document.createTextNode(' '+e.message));controls.forEach(([el,disabled])=>el.disabled=disabled);if(b)b.disabled=false;}
 }
-function raCloseOrderForm(){const origin=raEditState?.origin;raEditState=null;if(origin==='ledger'){show('finance');return;}show(origin==='owner'?'ownerClients':'orders');}
+function raCloseOrderForm(){const origin=raEditState?.origin,id=raEditState?.o?.id;raEditState=null;if(origin==='tariffReview'){tariffReturnId=id;show('ownerOverview');return;}if(origin==='ledger'){show('finance');return;}show(origin==='owner'?'ownerClients':'orders');}
 
 'use strict';
 // Integer cents throughout. A correction replays allocations without changing prior entries.
@@ -3883,10 +3892,16 @@ async function dashboard2(){
  }catch(e){host.textContent=e.message}
 }
 </script><script>let overviewVersion=0
+let tariffReturnId=null;
+function tariffRow(x){
+ const id=Number(x.id)
+ if(!Number.isSafeInteger(id)||id<1)return ''
+ return '<div class="tariffRow"><div class="tariffInfo"><b>#'+id+' · '+safe2(x.client)+'</b><span>'+safe2(x.issue)+'</span></div><div class="tariffActions"><button type="button" class="primary" id="tariffEdit'+id+'" aria-label="Labot pasūtījumu #'+id+'" onclick="raOpenOrderForm('+id+',&quot;tariffReview&quot;)">Labot pasūtījumu</button><button type="button" aria-label="Pārbaudīt tarifu vēlreiz #'+id+'" onclick="retryTariffD('+id+')">Pārbaudīt vēlreiz</button></div></div>'
+}
 async function reviewToolsD(s){
  const info=await raTestRPC('ra2_review',{})
  const opts=(s.customers||[]).map(c=>'<option value="'+Number(c.id)+'">'+safe2(c.name)+'</option>').join('')
- return '<section class="panel"><h3>Tarifu pārbaude</h3>'+((info.issues||[]).map(x=>'<p>#'+Number(x.id)+' · '+safe2(x.client)+' · '+safe2(x.issue)+' <button onclick="retryTariffD('+Number(x.id)+')">Pārbaudīt vēlreiz</button></p>').join('')||'Nav neatrisinātu tarifu')+'<details><summary>Bankas maksājumi un sākuma atlikumi</summary><label>Klients<select id="customerD">'+opts+'</select></label><label>Datums<input type="date" id="dayD" value="'+raV8Today()+'"></label><label>Dokumenta numurs<input id="refD"></label><label>Summa (€)<input type="number" step="0.01" id="amountD"></label><button onclick="postD(false,this)">Saņemt maksājumu vai avansu</button><button onclick="postD(true,this)">Apstiprināt sākuma atlikumu (+ parāds, − avanss)</button><p><details><summary>Rēķinu un maksājumu sadalījums</summary><label>JSON masīvs, summas centos. Kopsummai jāsakrīt ar ievadīto atlikumu.<textarea id="itemsE" rows="5"></textarea></label></details> Sākuma atlikumu ievada tikai vienu reizi.</p>'+ (info.payments||[]).map(p=>'<p>#'+Number(p.id)+' · '+safe2(p.note)+' · '+euro2(p.amount)+' <button onclick="reverseBank2('+Number(p.id)+',this).then(stats2)">Stornēt</button></p>').join('')+'</details></section>'
+ return '<section class="panel"><h3>Tarifu pārbaude</h3>'+((info.issues||[]).map(tariffRow).join('')||'Nav neatrisinātu tarifu')+'<details><summary>Bankas maksājumi un sākuma atlikumi</summary><label>Klients<select id="customerD">'+opts+'</select></label><label>Datums<input type="date" id="dayD" value="'+raV8Today()+'"></label><label>Dokumenta numurs<input id="refD"></label><label>Summa (€)<input type="number" step="0.01" id="amountD"></label><button onclick="postD(false,this)">Saņemt maksājumu vai avansu</button><button onclick="postD(true,this)">Apstiprināt sākuma atlikumu (+ parāds, − avanss)</button><p><details><summary>Rēķinu un maksājumu sadalījums</summary><label>JSON masīvs, summas centos. Kopsummai jāsakrīt ar ievadīto atlikumu.<textarea id="itemsE" rows="5"></textarea></label></details> Sākuma atlikumu ievada tikai vienu reizi.</p>'+ (info.payments||[]).map(p=>'<p>#'+Number(p.id)+' · '+safe2(p.note)+' · '+euro2(p.amount)+' <button onclick="reverseBank2('+Number(p.id)+',this).then(stats2)">Stornēt</button></p>').join('')+'</details></section>'
 }
 async function postD(open,btn){
  btn.disabled=true
@@ -3925,6 +3940,12 @@ async function stats2(){
  const unknown=(s.customers||[]).filter(c=>!c.ledger||c.ledger.incomplete).length
  const cents=n=>euro2(n/100),n=String
  host.innerHTML=toolsD+'<h3>Norēķini periodā</h3><div class="grid2">'+group('Aprēķinātā alga',s.drivers,'earned')+group('Slēgtā alga',s.drivers,'settled')+group('Izdevumi',s.drivers,'expenses')+group('Braucieni',s.drivers,'jobs',n)+group('Kases darbības',s.dispatchers,'movements',n)+(unknown?tile2('Līgumu pakalpojumi ar PVN','Jāprecizē'):group('Līgumu pakalpojumi ar PVN',accounts,'gross',cents))+(unknown?tile2('Līgumu bankas maksājumi','Jāprecizē'):group('Līgumu bankas maksājumi',accounts,'bank',cents))+group('Izrakstīti rēķini',s.invoices,'amount')+group('Pārbaudīto rēķinu atlikums šobrīd',(s.invoices||[]).filter(x=>x.due!=null),'due')+((s.invoices||[]).some(x=>x.due==null)?'<p class="notice">Jāsalīdzina rēķini bez sadalījuma: '+(s.invoices||[]).filter(x=>x.due==null).map(x=>safe2(x.name)).join(', ')+'</p>':'')+group('Neapmaksāto rēķinu nomināls',(s.invoices||[]).filter(x=>x.status!=='paid'),'amount')+tile2('Līgumu skaidrā nauda',unknown?'Jāprecizē':euro2(s.receipts))+'</div><h3>Atlikumi perioda beigās</h3><div class="grid2">'+group('Vadītāju kases',s.drivers,'cash')+group('Kopīgā kase · neto kustība pēc darbinieka',s.dispatchers,'cash')+(unknown?tile2('Klientu parāds','Jāprecizē'):group('Klientu parāds',accounts,'debt',cents))+(unknown?tile2('Klientu pārmaksa','Jāprecizē'):group('Klientu pārmaksa',accounts,'credit',cents))+group('ADAC šobrīd',s.adac,'balance')+'</div>'+(unknown?'<p class="notice">Jāprecizē · Nav apstiprināts tarifs vai sākuma atlikums. '+unknown+' klienti nav iekļauti.</p>':'')+'<small>Atver rādītāju, lai redzētu sadalījumu. Kases summas nav papildu ieņēmumi.</small>'
+ if(tariffReturnId!=null){
+  const btn=el2('tariffEdit'+tariffReturnId)
+  tariffReturnId=null
+  ;(btn||host).scrollIntoView({block:btn?'center':'start'})
+  btn?.focus({preventScroll:true})
+ }
  }catch(e){if(v2===overviewVersion)host.textContent=e.message}
 }
 async function clientBalance2(cid){
