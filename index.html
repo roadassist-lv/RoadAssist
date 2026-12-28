@@ -3961,27 +3961,31 @@ async function dashboard2(){
  }catch(e){host.textContent=e.message}
 }
 </script><script>let overviewVersion=0
-let issues29=[],page29=0,arch32=[]
+let issues29=[],page29=0,arch32=[],verified33=[],pending33=[]
 async function mark32(id,mark){
- const x=[...issues29,...arch32].find(x=>Number(x.id)===id)
+ const x=[...issues29,...arch32,...verified33].find(x=>Number(x.id)===id)
  if(!x||!confirm('#'+id+' · '+(mark?'Atzīmēt kā pārbaudītu? Cena, rēķins un alga nemainīsies.':'Atgriezt pārbaudē?')))return
  try{await raTestRPC('ra2_review_queue',{p_id:id,p_stamp:x.stamp,p_mark:mark});await stats2()}catch(e){alert(e.message)}
 }
+function summary33(){
+ const list=(label,items)=>items.length?'<details><summary>'+label+' · '+items.length+'</summary>'+items.map(x=>'<p>#'+Number(x.id)+' · '+safe2(x.client)+' · Pasūtījums '+(x.stored==null?'—':euro2(x.stored))+' · Saglabātais aprēķins '+(x.charge==null?'—':euro2(x.charge))+(x.check?.target!=null?' · Tarifs '+euro2(x.check.target):'')+'</p>').join('')+'</details>':''
+ return list('Gaida lēmumu sadaļā Darbību vēsture',pending33)+list('Cena atbilst tarifam · atkārtota pārbaude nav vajadzīga',verified33)
+}
 function archive32(){
- return '<details><summary>Pārbaudīti · '+arch32.length+'</summary><p>Pasūtījumi nav mainīti. Ja nav tarifa, tas joprojām jāprecizē pirms rēķina.</p>'+arch32.map(x=>'<p>#'+Number(x.id)+' · '+safe2(x.client)+' · '+safe2(x.issue)+' <button onclick="mark32('+Number(x.id)+',false)">Atgriezt pārbaudē</button></p>').join('')+'</details>'
+ return '<details><summary>Pārbaudīti · '+arch32.length+'</summary><p>Pasūtījumi nav mainīti. Ja nav tarifa, tas joprojām jāprecizē pirms rēķina.</p>'+arch32.map(x=>'<p>#'+Number(x.id)+' · '+safe2(x.client)+' · '+safe2(x.check?.why||x.issue)+(x.check?.target!=null?' · Tarifs '+euro2(x.check.target):'')+' <button onclick="mark32('+Number(x.id)+',false)">Atgriezt pārbaudē</button></p>').join('')+'</details>'
 }
 function issuePage29(page){
  const count=Math.ceil(issues29.length/12)
  page29=Math.max(0,Math.min(page,count-1))
  const start=page29*12
- return (count>1?'<div><button type="button" onclick="turn29(-1)" '+(!page29?'disabled':'')+'>Iepriekšējie</button> '+(start+1)+'–'+Math.min(start+12,issues29.length)+' / '+issues29.length+' <button type="button" onclick="turn29(1)" '+(page29===count-1?'disabled':'')+'>Nākamie</button></div>':'')+(issues29.slice(start,start+12).map(tariffRow).join('')||'Nav neatrisinātu tarifu')
+ return (count>1?'<div><button type="button" onclick="turn29(-1)" '+(!page29?'disabled':'')+'>Iepriekšējie</button> '+(start+1)+'–'+Math.min(start+12,issues29.length)+' / '+issues29.length+' <button type="button" onclick="turn29(1)" '+(page29===count-1?'disabled':'')+'>Nākamie</button></div>':'')+(issues29.slice(start,start+12).map(tariffRow).join('')||'Nav aktīvu tarifa kļūdu.')
 }
 function turn29(delta){const box=el2('issues29');box.innerHTML=issuePage29(page29+delta);box.scrollIntoView({block:'start'})}
 let tariffReturnId=null;
 function tariffRow(x){
  const id=Number(x.id)
  if(!Number.isSafeInteger(id)||id<1)return ''
- return '<div class="tariffRow" tabindex="-1" id="issue29-'+id+'"><div class="tariffInfo"><b>#'+id+' · '+safe2(x.client)+'</b><span>'+safe2(x.issue)+(x.charge!=null?' · Pasūtījums '+(x.stored==null?'—':euro2(x.stored))+' · Aprēķins '+euro2(x.charge):' · Pārbaudi tarifa derīguma datumus sadaļā Tarifi')+'</span></div><div class="tariffActions">'+(x.pending?'<b>Gaida apstiprinājumu · Darbību vēsture</b>':'<button type="button" class="primary" id="tariffEdit'+id+'" aria-label="Labot pasūtījumu #'+id+'" onclick="raOpenOrderForm('+id+',&quot;tariffReview&quot;)">Labot pasūtījumu</button><button type="button" aria-label="Pārbaudīt tarifu vēlreiz #'+id+'" onclick="retryTariffD('+id+')">Pārbaudīt vēlreiz</button><button type="button" onclick="mark32('+id+',true)">Atzīmēt kā pārbaudītu</button>')+'</div></div>'
+ return '<div class="tariffRow" tabindex="-1" id="issue29-'+id+'"><div class="tariffInfo"><b>#'+id+' · '+safe2(x.client)+'</b><span>'+safe2(x.check?.why||x.issue)+(x.check?.target!=null?' · Tarifs '+euro2(x.check.target):'')+(x.charge!=null?' · Pasūtījums '+(x.stored==null?'—':euro2(x.stored))+' · Aprēķins '+euro2(x.charge):' · Pārbaudi tarifa derīguma datumus sadaļā Tarifi')+'</span></div><div class="tariffActions">'+(x.pending?'<b>Gaida apstiprinājumu · Darbību vēsture</b>':'<button type="button" class="primary" id="tariffEdit'+id+'" aria-label="Labot pasūtījumu #'+id+'" onclick="raOpenOrderForm('+id+',&quot;tariffReview&quot;)">Labot pasūtījumu</button><button type="button" aria-label="Pārbaudīt tarifu vēlreiz #'+id+'" onclick="retryTariffD('+id+')">Pārbaudīt vēlreiz</button><button type="button" onclick="mark32('+id+',true)">Atzīmēt kā pārbaudītu</button>')+'</div></div>'
 }
 async function batch31(b){
  const host=el2('batch31')
@@ -4013,9 +4017,9 @@ async function batch31(b){
  }catch(e){host.textContent=e.message}finally{b.disabled=false}
 }
 async function reviewToolsD(s,version){
- const info=await raTestRPC('ra2_review_queue',{});if(version!==overviewVersion)return '';arch32=info.issues.filter(x=>x.marked);issues29=info.issues.filter(x=>!x.marked).sort((a,b)=>a.id-b.id);const at=issues29.findIndex(x=>Number(x.id)===Number(tariffReturnId));if(at>=0)page29=Math.floor(at/12)
+ const info=await raTestRPC('ra2_review_queue',{});if(version!==overviewVersion)return '';arch32=info.issues.filter(x=>x.marked);pending33=info.issues.filter(x=>x.pending);verified33=info.issues.filter(x=>!x.marked&&!x.pending&&x.check?.verified);issues29=info.issues.filter(x=>!x.marked&&!x.pending&&!x.check?.verified).sort((a,b)=>a.id-b.id);const at=issues29.findIndex(x=>Number(x.id)===Number(tariffReturnId));if(at>=0)page29=Math.floor(at/12)
  const opts=(s.customers||[]).map(c=>'<option value="'+Number(c.id)+'">'+safe2(c.name)+'</option>').join('')
- return '<section class="panel"><h3>Tarifu pārbaude · '+issues29.length+'</h3>'+archive32()+'<p>Visi periodi. Summas bez PVN. <button type="button" onclick="stats2()">Atjaunot sarakstu</button> Atsevišķu labojumu apstiprini sadaļā Darbību vēsture.</p><button onclick="batch31(this)">Pārbaudīt visus tarifus</button><div id="batch31"></div>'+'<div id="issues29">'+issuePage29(page29)+'</div>'+'<details><summary>Bankas maksājumi un sākuma atlikumi</summary><label>Klients<select id="customerD">'+opts+'</select></label><label>Datums<input type="date" id="dayD" value="'+raV8Today()+'"></label><label>Dokumenta numurs<input id="refD"></label><label>Summa (€)<input type="number" step="0.01" id="amountD"></label><button onclick="postD(false,this)">Saņemt maksājumu vai avansu</button><button onclick="postD(true,this)">Apstiprināt sākuma atlikumu (+ parāds, − avanss)</button><p><details><summary>Rēķinu un maksājumu sadalījums</summary><label>JSON masīvs, summas centos. Kopsummai jāsakrīt ar ievadīto atlikumu.<textarea id="itemsE" rows="5"></textarea></label></details> Sākuma atlikumu ievada tikai vienu reizi.</p>'+ (info.payments||[]).map(p=>'<p>#'+Number(p.id)+' · '+safe2(p.note)+' · '+euro2(p.amount)+' <button onclick="reverseBank2('+Number(p.id)+',this).then(stats2)">Stornēt</button></p>').join('')+'</details></section>'
+ return '<section class="panel"><h3>Tarifu pārbaude · '+issues29.length+'</h3>'+summary33()+archive32()+'<p>Visi periodi. Summas bez PVN. Redzamas tikai neatrisinātās neatbilstības. <button type="button" onclick="stats2()">Atjaunot sarakstu</button> Atsevišķu labojumu apstiprini sadaļā Darbību vēsture.</p><button onclick="batch31(this)">Pārbaudīt neatrisinātos tarifus</button><div id="batch31"></div>'+'<div id="issues29">'+issuePage29(page29)+'</div>'+'<details><summary>Bankas maksājumi un sākuma atlikumi</summary><label>Klients<select id="customerD">'+opts+'</select></label><label>Datums<input type="date" id="dayD" value="'+raV8Today()+'"></label><label>Dokumenta numurs<input id="refD"></label><label>Summa (€)<input type="number" step="0.01" id="amountD"></label><button onclick="postD(false,this)">Saņemt maksājumu vai avansu</button><button onclick="postD(true,this)">Apstiprināt sākuma atlikumu (+ parāds, − avanss)</button><p><details><summary>Rēķinu un maksājumu sadalījums</summary><label>JSON masīvs, summas centos. Kopsummai jāsakrīt ar ievadīto atlikumu.<textarea id="itemsE" rows="5"></textarea></label></details> Sākuma atlikumu ievada tikai vienu reizi.</p>'+ (info.payments||[]).map(p=>'<p>#'+Number(p.id)+' · '+safe2(p.note)+' · '+euro2(p.amount)+' <button onclick="reverseBank2('+Number(p.id)+',this).then(stats2)">Stornēt</button></p>').join('')+'</details></section>'
 }
 async function postD(open,btn){
  btn.disabled=true
