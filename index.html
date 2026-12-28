@@ -68,6 +68,26 @@ main{padding:12px}
 #stats2 .tariffActions .primary{background:#007c78;color:white}
 #stats2 .tariffActions .primary:hover{background:#005e5c}
 @media(max-width:640px){#stats2 .tariffActions{width:100%}#stats2 .tariffActions button{flex:1 1 135px;padding:10px 8px}}
+</style><style>
+#completedOrdersBox .phoneNr{display:none}
+#completedOrdersBox .historyHint{font-size:14px;color:#425967;line-height:1.45}
+#completedOrdersBox .historyGrid tr[hidden]{display:none!important}
+@media(max-width:1100px){
+#completedOrdersBox,#completedOrdersBox>details,#completedOrdersBox .historyGrid{min-width:0;max-width:100%;box-sizing:border-box}
+#completedOrdersBox>details{padding:12px}
+#completedOrdersBox .historyGrid{overflow:visible!important}
+#completedOrdersBox .historyGrid table,#completedOrdersBox .historyGrid tbody{display:block;width:100%;min-width:0;max-width:100%;margin:0;border:0}
+#completedOrdersBox .historyGrid thead,#completedOrdersBox .desktopNr,#completedOrdersBox .historyGrid td.repeatAction,#completedOrdersBox .historyGrid td:first-child>br{display:none}
+#completedOrdersBox .phoneNr{display:inline}
+#completedOrdersBox .historyGrid tr:not([hidden]){display:flex;flex-direction:column;margin:0 0 16px;padding:0;border:1px solid #ccdde4;border-radius:12px;background:white;min-width:0}
+#completedOrdersBox .historyGrid td{box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;text-align:left;white-space:normal;word-break:normal;overflow-wrap:anywhere;line-height:1.45;border:0;border-bottom:1px solid #edf2f5;padding:7px 12px;background:transparent;font-size:15px}
+#completedOrdersBox .historyGrid td[data-field]:nth-child(n+3):not(.repeatAction)::before{content:attr(data-field);display:inline-block;margin-right:10px;font-size:13px;font-weight:600;color:#506777}
+#completedOrdersBox .historyGrid td:nth-child(2){font-size:18px;font-weight:750;color:#075b58;background:#e8f7f5;border-radius:12px 12px 0 0;padding:12px}
+#completedOrdersBox .historyGrid td:first-child{order:1;border:0;padding:12px}
+#completedOrdersBox .historyGrid summary,#completedOrdersBox .historyGrid button{min-width:0;max-width:100%;width:100%;box-sizing:border-box;white-space:normal;word-break:normal;overflow-wrap:normal;line-height:1.4;min-height:44px;font-size:15px;padding:10px 6px}
+#completedOrdersBox .historyGrid button{display:block;margin:6px 0 0}
+#completedOrdersBox .historyGrid button:last-child{background:#007d78;color:white}
+}
 </style></head>
 
 <body>
@@ -2145,7 +2165,7 @@ async function loadOrders(){
   const old=document.getElementById('completedOrdersBox');
   if(old)old.remove();
   const host=document.querySelector('#orders .panel');
-  const box=document.createElement('div');box.id='completedOrdersBox';box.style.marginTop='15px';box.innerHTML=`<details><summary style="cursor:pointer;font-weight:700">Pabeigtie pasūtījumi (${completed.length})</summary><div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Nr.</th><th>Klients</th><th>Automašīna</th><th>No</th><th>Uz</th><th>Evakuators</th><th>Vadītājs</th><th>Cena</th><th>Saņemts</th><th>Mūsu daļa</th><th>Parāds Adakam</th><th>Starpība</th><th>Piezīme par samaksu</th></tr></thead><tbody>${completed.map(o=>`<tr data-stage="completed"><td>${o.id}${infoE(o)}<button onclick="request2(${Number(o.id)})">Labojuma pieprasījums</button><br><button onclick="raCorrectCompleted(${o.id})">LABOT / ALGA</button></td><td>${raEscape(o.client_type||'—')}</td><td>${raEscape(o.car||'—')}${raComment(o)}</td><td>${raEscape(o.pickup||'—')}</td><td>${raEscape(o.destination||'—')}</td><td>${raEscape(o.vehicles?o.vehicles.name+' — '+o.vehicles.plate:'—')}</td><td>${raEscape(o.drivers?o.drivers.name:'—')}</td><td>€${Number(o.price||0).toFixed(2)}${raExtrasSummary(o)}</td><td>€${Number(o.cash_received||0).toFixed(2)}</td><td>€${Number(o.our_share||0).toFixed(2)}</td><td><b>€${Number(o.partner_debt||0).toFixed(2)}</b></td><td>${(Number(o.cash_received||0)-Number(o.price||0)>=0?'+':'')}€${(Number(o.cash_received||0)-Number(o.price||0)).toFixed(2)}</td><td>${raComment(o)}<br><button onclick="raCorrectCompleted(${o.id})">LABOT PABEIGTO PASŪTĪJUMU</button></td></tr>`).join('')||'<tr><td colspan="13">Nav pabeigtu pasūtījumu.</td></tr>'}</tbody></table></div></details>`;host.appendChild(box);filter2();
+  const box=document.createElement('div');box.id='completedOrdersBox';box.style.marginTop='15px';box.innerHTML=`<details><summary style="cursor:pointer;font-weight:700">Pabeigtie pasūtījumi (${completed.length})</summary><p class="historyHint">Pabeigto pasūtījumu vēsture. Labojumu pieprasi tikai tad, ja datos ir kļūda.</p><div class="historyGrid" style="overflow:auto;margin-top:12px"><table><thead><tr><th>Nr.</th><th>Klients</th><th>Automašīna</th><th>No</th><th>Uz</th><th>Evakuators</th><th>Vadītājs</th><th>Cena</th><th>Saņemts</th><th>Mūsu daļa</th><th>Parāds Adakam</th><th>Starpība</th><th>Piezīme par samaksu</th></tr></thead><tbody>${completed.map(o=>`<tr data-stage="completed"><td data-field="Nr."><span class="desktopNr">${o.id}</span>${infoE(o)}<button onclick="request2(${Number(o.id)})">Labojuma pieprasījums</button><br><button onclick="raCorrectCompleted(${o.id})">LABOT / ALGA</button></td><td data-field="Klients"><span class="phoneNr">#${Number(o.id)} · </span>${raEscape(o.client_type||'—')}</td><td data-field="Automašīna">${raEscape(o.car||'—')}${raComment(o)}</td><td data-field="No">${raEscape(o.pickup||'—')}</td><td data-field="Uz">${raEscape(o.destination||'—')}</td><td data-field="Evakuators">${raEscape(o.vehicles?o.vehicles.name+' — '+o.vehicles.plate:'—')}</td><td data-field="Vadītājs">${raEscape(o.drivers?o.drivers.name:'—')}</td><td data-field="Cena">€${Number(o.price||0).toFixed(2)}${raExtrasSummary(o)}</td><td data-field="Saņemts">€${Number(o.cash_received||0).toFixed(2)}</td><td data-field="Mūsu daļa">€${Number(o.our_share||0).toFixed(2)}</td><td data-field="Parāds Adakam"><b>€${Number(o.partner_debt||0).toFixed(2)}</b></td><td data-field="Starpība">${(Number(o.cash_received||0)-Number(o.price||0)>=0?'+':'')}€${(Number(o.cash_received||0)-Number(o.price||0)).toFixed(2)}</td><td data-field="Piezīme par samaksu" class="repeatAction">${raComment(o)}<br><button onclick="raCorrectCompleted(${o.id})">LABOT PABEIGTO PASŪTĪJUMU</button></td></tr>`).join('')||'<tr><td colspan="13">Nav pabeigtu pasūtījumu.</td></tr>'}</tbody></table></div></details>`;host.appendChild(box);filter2();
   const cancelledBox=document.createElement('div');
   cancelledBox.innerHTML=`<details><summary>Atceltie pasūtījumi (${cancelled.length})</summary>${cancelled.map(o=>`<div class="row" data-stage="cancelled"><b>Nr. ${o.id} — Atcelts</b><br>${raEscape(o.car||'')} · ${raEscape(o.pickup||'')} → ${raEscape(o.destination||'')}<br>${raEscape(o.cancelled_at?new Date(o.cancelled_at).toLocaleString('lv-LV'):'')}<br>Iemesls: ${raEscape(o.cancellation_reason||'—')}<br>Sākotnējā atcelšanas samaksa: ${compensation.error?'Nav pieejama':cancelPay.has(Number(o.id))?'€'+cancelPay.get(Number(o.id)).toFixed(2):'Nav reģistrēta'}</div>`).join('')||'Nav atceltu pasūtījumu.'}</details>`;
   box.appendChild(cancelledBox);filter2();
